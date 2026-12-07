@@ -1,0 +1,10 @@
+period,cluster,lat,lon,cells,area_km2,mean_enh_corr_ppb,peak_enh_corr_ppb,mean_enh_raw_ppb,max_t,median_scenes,frac_water,frac_near_water,mean_dalb,mean_daot,nearest_place,dist_km,flag_water,flag_albedo,flag_aerosol,artefact_flag
+late,6,5.797,0.399,57,279.0,10.39,18.08,12.34,11.5,44,0.0,0.63,0.0231,-0.0037,Kpone landfill (approx.),40.5,True,True,False,near water; albedo contrast
+late,35,6.689,-0.164,56,274.0,9.25,15.84,9.26,10.0,67,0.2,1.0,-0.0049,-0.0014,Kpong irrigation,68.6,True,False,False,near water
+late,37,6.74,0.044,43,210.0,9.01,12.8,11.53,8.0,76,0.02,1.0,0.0164,-0.0076,Ho,49.5,True,True,False,near water; albedo contrast
+late,27,6.678,-1.655,126,617.0,7.83,11.44,13.02,7.6,53,0.0,0.0,0.0645,-0.0086,Kumasi,4.1,False,True,False,albedo contrast
+late,64,8.671,-0.013,149,726.0,6.79,9.66,8.7,10.5,108,0.0,0.0,0.0225,-0.0031,Tamale,121.6,False,True,False,albedo contrast
+late,58,7.991,0.183,32,156.0,6.74,9.07,7.22,8.7,105,0.0,0.94,0.0048,-0.0014,Ho,157.6,True,False,False,near water
+late,43,7.124,-1.02,25,122.0,6.71,8.41,9.38,9.5,71,0.0,0.0,0.0294,-0.0056,Lake Bosumtwi,81.5,False,True,False,albedo contrast
+late,46,7.502,-1.454,131,640.0,6.68,9.81,9.26,13.1,96,0.0,0.0,0.0407,-0.0026,Kumasi,92.0,False,True,False,albedo contrast
+late,59,7.988,-1.63,47,229.0,6.12,8.14,5.5,9.9,110,0.0,0.0,-0.0258,-0.0001,Sunyani,105.3,False,True,False,albedo contrast

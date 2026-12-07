@@ -1,0 +1,34 @@
+# Secrets & local environment
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.claude/
+.DS_Store
+Thumbs.db
+
+# Local installers, download order scripts, logs & scratch work
+Earthdata-Download-x64.exe
+8433508706-download.sh
+run_pipeline_log.txt
+scripts/sync_s5p_*_log*.txt
+scratch/
+
+# Raw satellite, meteorology, vegetation & boundary datasets (~535 GB)
+# See README.md and Supplementary Material Table S1 for download instructions.
+data/*
+!data/processed/
+data/processed/*
+
+# Keep compact Ghana-clipped sounding tables and derived covariates/summaries
+!data/processed/*_ghana.parquet
+!data/processed/covariates/
+!data/processed/covariates/*
+
+# Exclude large intermediate TROPOMI pixel anomaly table (98.25 MB, near GitHub 100 MiB limit)
+# and per-orbit scene files (data/processed/tropomi_scenes/, 591 MB) excluded above.
+data/processed/covariates/tropomi_ch4_anomalies.parquet
+
+# Non-figure extras in figures/
+figures/Findings_Regional_Maps_SAM_CO2_Hotspots.docx
+figures/image.png

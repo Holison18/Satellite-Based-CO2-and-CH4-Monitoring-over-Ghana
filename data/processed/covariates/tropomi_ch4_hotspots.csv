@@ -1,0 +1,13 @@
+cluster,lat,lon,cells,area_km2,mean_enh_corr_ppb,peak_enh_corr_ppb,mean_enh_raw_ppb,max_t,median_scenes,frac_water,frac_near_water,mean_dalb,mean_daot,nearest_place,dist_km,flag_water,flag_albedo,flag_aerosol,artefact_flag
+11,5.799,0.399,65,319.0,9.99,18.02,11.94,11.6,44,0.02,0.63,0.0256,-0.0034,Kpone landfill (approx.),40.7,True,True,False,near water; albedo contrast
+51,6.697,-0.187,67,328.0,8.78,15.75,8.88,9.9,66,0.18,1.0,-0.0043,-0.0014,Kpong irrigation,70.5,True,False,False,near water
+54,6.74,0.04,46,225.0,8.62,12.68,11.13,8.0,77,0.02,1.0,0.0164,-0.0074,Ho,49.9,True,True,False,near water; albedo contrast
+60,7.373,0.328,25,122.0,7.75,9.2,8.71,6.9,91,0.0,1.0,0.0051,-0.0031,Ho,87.3,True,False,False,near water
+48,6.678,-1.64,115,563.0,7.45,10.55,13.36,10.8,96,0.0,0.0,0.0701,-0.0113,Kumasi,2.5,False,True,True,albedo contrast; aerosol contrast
+7,5.726,-0.395,75,368.0,7.43,10.94,8.54,7.9,41,0.0,0.0,0.0499,0.0042,Accra,26.6,False,True,False,albedo contrast
+23,5.918,0.159,41,201.0,7.03,9.9,8.13,5.6,36,0.0,0.0,0.0433,0.0031,Kpong irrigation,24.4,False,True,False,albedo contrast
+71,7.991,0.18,28,137.0,6.79,9.03,7.15,8.6,106,0.0,0.96,0.0036,-0.001,Ho,157.6,True,False,False,near water
+30,6.116,0.523,26,127.0,6.68,8.87,6.97,7.4,38,0.0,0.0,0.017,0.0016,Kpong irrigation,46.7,False,True,False,albedo contrast
+61,7.44,-1.415,74,362.0,6.36,8.94,10.33,16.1,181,0.0,0.0,0.057,-0.0059,Kumasi,86.3,False,True,False,albedo contrast
+44,6.41,-0.837,25,122.0,6.1,8.03,3.41,6.0,68,0.0,0.0,-0.0207,0.0074,Lake Bosumtwi,64.0,False,True,False,albedo contrast
+81,8.682,-0.002,79,385.0,6.03,7.58,8.07,12.2,230,0.0,0.0,0.0237,-0.0038,Tamale,121.7,False,True,False,albedo contrast

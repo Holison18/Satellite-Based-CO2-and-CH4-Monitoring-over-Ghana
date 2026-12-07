@@ -1,0 +1,56 @@
+INPUT data\processed\TROPOMI_CH4_ghana.parquet rows=1,636,047
+    lat:float, lon:float, time:timestamp[us], value:float, uncertainty:float(unused), quality_raw:double(unused), product:large_string(unused), gas:large_string(unused), value_unit:large_string(unused), quality_pass:bool, source_file:large_string
+INPUT data\processed\OCO-2_CO2_ghana.parquet rows=130,987
+    lat:float(unused), lon:float(unused), time:timestamp[ns], value:float, uncertainty:float(unused), quality_raw:int8(unused), operation_mode:int8(unused), product:large_string(unused), gas:large_string(unused), value_unit:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+INPUT data\processed\OCO-3_CO2_ghana.parquet rows=84,059
+    lat:float(unused), lon:float(unused), time:timestamp[ns], value:float, uncertainty:float(unused), quality_raw:int8(unused), operation_mode:int8(unused), product:large_string(unused), gas:large_string(unused), value_unit:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+INPUT data\processed\GOSAT_CO2_ghana.parquet rows=123
+    lat:float(unused), lon:float(unused), time:timestamp[us], value:float, uncertainty:float(unused), quality_raw:int8(unused), value_unit:large_string(unused), product:large_string(unused), gas:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+INPUT data\processed\GOSAT_CH4_ghana.parquet rows=103
+    lat:float(unused), lon:float(unused), time:timestamp[us], value:float, uncertainty:float(unused), quality_raw:int8(unused), value_unit:large_string(unused), product:large_string(unused), gas:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+INPUT data\processed\GOSAT-2_CO2_ghana.parquet rows=699
+    lat:float(unused), lon:float(unused), time:timestamp[us], value:double, uncertainty:double(unused), quality_raw:int8(unused), value_unit:large_string(unused), product:large_string(unused), gas:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+INPUT data\processed\GOSAT-2_CH4_ghana.parquet rows=699
+    lat:float(unused), lon:float(unused), time:timestamp[us], value:double, uncertainty:double(unused), quality_raw:int8(unused), value_unit:large_string(unused), product:large_string(unused), gas:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+INPUT revision/results/WP1_manifest.csv rows=3,620 cols=['file', 'location', 'stream', 'start', 'end', 'orbit', 'collection', 'processor_raw', 'processor_version', 'processing_time', 'in_parquet', 'n_retrieved_ghana', 'n_retained_ghana', 'kept_by_rule'] (used: file, location, kept_by_rule)
+INPUT data/gadm41_GHA_shp/gadm41_GHA_1.shp records=16 fields=['GID_1', 'GID_0', 'COUNTRY', 'NAME_1', 'VARNAME_1', 'NL_NAME_1', 'TYPE_1', 'ENGTYPE_1']...
+regions not mapped to a zone: none
+  TROPOMI CH4: 863,167 QC-passed soundings in window
+  OCO-2 CO2: 26,278 QC-passed soundings in window
+  OCO-3 CO2: 18,557 QC-passed soundings in window
+  GOSAT CO2: 123 QC-passed soundings in window
+  GOSAT CH4: 103 QC-passed soundings in window
+  GOSAT-2 CO2: 282 QC-passed soundings in window
+  GOSAT-2 CH4: 282 QC-passed soundings in window
+  TROPOMI soundings without a zone (outside all admin-1 polygons): 0
+TROPOMI    CH4 National months= 91 years=8 cal.months=12 b=+10.00 A1new=33.01 A2=26.02 A1old=30.76 boot-valid=2000
+    common years [2019, 2020, 2021, 2022, 2024, 2025]: b=+10.47 A1new=32.83 [28.76,38.13] A2=25.98 A1old=31.57
+TROPOMI    CH4 South    months= 89 years=8 cal.months=12 b=+9.53 A1new=44.57 A2=32.80 A1old=43.12 boot-valid=2000
+    common years [2019, 2020, 2021, 2025]: b=+9.88 A1new=33.82 [32.49,47.08] A2=24.91 A1old=36.29
+TROPOMI    CH4 Middle   months= 85 years=8 cal.months=12 b=+9.44 A1new=54.95 A2=35.92 A1old=49.60 boot-valid=1999
+    common years [2021, 2025]: b=+6.88 A1new=68.20 [57.99,95.03] A2=32.82 A1old=69.34
+TROPOMI    CH4 North    months= 88 years=8 cal.months=12 b=+9.71 A1new=30.38 A2=20.48 A1old=30.79 boot-valid=2000
+    common years [2020, 2022, 2025]: b=+9.14 A1new=36.02 [23.10,71.57] A2=21.10 A1old=38.31
+OCO-2      CO2 National months= 74 years=8 cal.months=12 b=+2.57 A1new=8.00 A2=7.28 A1old=6.96 boot-valid=1987
+OCO-3      CO2 National months= 54 years=8 cal.months=12 b=+2.56 A1new=8.28 A2=7.66 A1old=6.37 boot-valid=1906
+OCO pooled CO2 National months= 82 years=8 cal.months=12 b=+2.57 A1new=8.04 A2=7.53 A1old=6.49 boot-valid=2000
+GOSAT      CO2 National months= 22 years=8 cal.months= 7 b=+2.38 A1new=nan A2=9.88 A1old=nan boot-valid=0
+GOSAT      CH4 National months= 21 years=8 cal.months= 7 b=+10.13 A1new=nan A2=43.46 A1old=nan boot-valid=0
+GOSAT-2    CO2 National months= 48 years=8 cal.months=12 b=+3.13 A1new=9.67 A2=9.30 A1old=9.01 boot-valid=974
+GOSAT-2    CH4 National months= 48 years=8 cal.months=12 b=+14.65 A1new=51.75 A2=44.25 A1old=48.78 boot-valid=974
+INPUT data\processed\covariates\sounding_cells_region_month.parquet rows=3,355
+    region:large_string, year:int32, month:int32, n_total:int64(unused), n_pass:int64, value_mean:double, product:large_string, gas:large_string
+Fig. 9 bottom-row amplitudes (max-min of bars, exact old data/method): Middle 42.6, North 29.6, South 42.3
+
+   product gas     zone  n_months  trend_b_per_yr  A1_new  A1_new_boot_lo  A1_new_boot_hi  A2_new  A2_boot_lo  A2_boot_hi  A1_old  A1_old_boot_lo  A1_old_boot_hi  n_boot_valid
+   TROPOMI CH4 National        91           10.00   33.01           29.42           38.62   26.02       22.84       29.46   30.76           25.69           38.10          2000
+   TROPOMI CH4    South        89            9.53   44.57           33.98           58.31   32.80       25.96       39.65   43.12           34.15           57.77          2000
+   TROPOMI CH4   Middle        85            9.44   54.95           40.77           76.93   35.92       30.49       42.56   49.60           34.98           70.04          1999
+   TROPOMI CH4    North        88            9.71   30.38           22.43           45.27   20.48       15.79       25.64   30.79           21.55           43.51          2000
+     OCO-2 CO2 National        74            2.57    8.00            6.92            9.70    7.28        6.52        8.00    6.96            5.69            8.61          1987
+     OCO-3 CO2 National        54            2.56    8.28            7.65            9.84    7.66        6.93        8.27    6.37            5.82            8.36          1906
+OCO pooled CO2 National        82            2.57    8.04            7.35            9.33    7.53        7.00        7.95    6.49            5.88            8.12          2000
+     GOSAT CO2 National        22            2.38     NaN             NaN             NaN    9.88         NaN         NaN     NaN             NaN             NaN             0
+     GOSAT CH4 National        21           10.13     NaN             NaN             NaN   43.46         NaN         NaN     NaN             NaN             NaN             0
+   GOSAT-2 CO2 National        48            3.13    9.67            8.92           11.55    9.30        7.57       10.92    9.01            8.09           10.39           974
+   GOSAT-2 CH4 National        48           14.65   51.75           46.56           63.01   44.25       37.70       50.58   48.78           39.64           59.85           974

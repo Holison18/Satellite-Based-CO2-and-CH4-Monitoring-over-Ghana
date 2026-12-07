@@ -1,0 +1,51 @@
+INPUT data/processed/covariates/tropomi_ch4_oversampled.npz arrays: lon0(), lat0(), res(), water(335, 240), inside(335, 240), mean_raw(335, 240), mean_c(335, 240), t(335, 240), p(335, 240), mean_c_dry(335, 240), dalb(335, 240), daot(335, 240), N(335, 240), N_dry(335, 240), q(335, 240)
+INPUT data/processed/covariates/tropomi_ch4_hotspots.csv rows=12 columns=['cluster', 'lat', 'lon', 'cells', 'area_km2', 'mean_enh_corr_ppb', 'peak_enh_corr_ppb', 'mean_enh_raw_ppb', 'max_t', 'median_scenes', 'frac_water', 'frac_near_water', 'mean_dalb', 'mean_daot', 'nearest_place', 'dist_km', 'flag_water', 'flag_albedo', 'flag_aerosol', 'artefact_flag']
+INPUT data/processed/tropomi_scenes/orbit_*.parquet (3490 files; first non-empty orbit_06315.parquet, rows=1421) columns: scanline:int64, ground_pixel:int64, lat:float, lon:float, xch4:double, xch4_precision:double, qa:double, albedo_swir:double, aot_swir:double, chi2_swir:double, surface_altitude:double, cloud_frac_swir:double, sza:double, lat_c0:float, lat_c1:float, lat_c2:float, lat_c3:float, lon_c0:float, lon_c1:float, lon_c2:float, lon_c3:float, time:timestamp[us], granule:large_string, orbit:int64
+
+Full-record clusters recomputed from saved grids: 12; identical to saved hotspots.csv: True
+
+=== EARLY: scenes dated 2019-01-01 to 2022-12-31 ===
+  1,525,414 QA>0.5 pixels in 624 scenes
+  artefact regression: b_alb=39.7, b_aot=-257.6, b_alt=0.20, R2=0.196
+  clusters found with the full-record thresholds: 3
+ cluster   lat    lon  cells  area_km2  mean_enh_corr_ppb  mean_enh_raw_ppb  median_scenes nearest_place                     artefact_flag
+      19 6.677 -1.628     96     470.0               7.42             13.69             43        Kumasi albedo contrast; aerosol contrast
+      27 7.422 -1.393     42     205.0               6.20             10.88             90        Kumasi                   albedo contrast
+      35 8.635 -0.002     37     180.0               5.57              7.58            115        Tamale                   albedo contrast
+
+=== LATE: scenes dated 2023-01-01 to 2026-08-31 ===
+  1,384,105 QA>0.5 pixels in 546 scenes
+  artefact regression: b_alb=47.8, b_aot=-236.4, b_alt=3.31, R2=0.141
+  clusters found with the full-record thresholds: 9
+ cluster   lat    lon  cells  area_km2  mean_enh_corr_ppb  mean_enh_raw_ppb  median_scenes            nearest_place               artefact_flag
+       6 5.797  0.399     57     279.0              10.39             12.34             44 Kpone landfill (approx.) near water; albedo contrast
+      35 6.689 -0.164     56     274.0               9.25              9.26             67         Kpong irrigation                  near water
+      37 6.740  0.044     43     210.0               9.01             11.53             76                       Ho near water; albedo contrast
+      27 6.678 -1.655    126     617.0               7.83             13.02             53                   Kumasi             albedo contrast
+      64 8.671 -0.013    149     726.0               6.79              8.70            108                   Tamale             albedo contrast
+      58 7.991  0.183     32     156.0               6.74              7.22            105                       Ho                  near water
+      43 7.124 -1.020     25     122.0               6.71              9.38             71            Lake Bosumtwi             albedo contrast
+      46 7.502 -1.454    131     640.0               6.68              9.26             96                   Kumasi             albedo contrast
+      59 7.988 -1.630     47     229.0               6.12              5.50            110                  Sunyani             albedo contrast
+
+ cluster  label_id            nearest_place  area_km2  full_mean  early_mean  late_mean  early_scenes  late_scenes  recovered_early  recovered_late  recurs_both
+       1        11 Kpone landfill (approx.)     319.0       9.99         NaN       9.94           0.0         44.0            False            True        False
+       2        51         Kpong irrigation     328.0       8.78        6.85       8.87           0.0         65.0            False            True         True
+       3        54                       Ho     225.0       8.62       -0.67       8.81           1.0         76.0            False            True        False
+       4        60                       Ho     122.0       7.75        5.72       8.01          11.0         77.0            False           False         True
+       5        48                   Kumasi     563.0       7.45        6.87       7.93          43.0         53.0             True            True         True
+       6         7                    Accra     368.0       7.43        8.74       5.91          22.0         19.0            False           False         True
+       7        23         Kpong irrigation     201.0       7.03        7.84       6.09          20.0         16.0            False           False         True
+       8        71                       Ho     137.0       6.79       -1.40       6.97           0.0        105.5            False            True        False
+       9        30         Kpong irrigation     127.0       6.68        7.40       5.05          26.0         12.0            False           False         True
+      10        61                   Kumasi     362.0       6.36        5.36       7.29          89.0         92.5             True            True         True
+      11        44            Lake Bosumtwi     122.0       6.10        6.70       5.62          30.0         38.0            False           False         True
+      12        81                   Tamale     385.0       6.03        4.71       7.65         126.0        105.0            False            True        False
+
+recurs_both (>= 5.0 ppb in both halves): 8 of 12; recovered by the early search: 2; late: 7
+
+Cluster 11 before/after artefact regression (mean over the full-record cells; raw -> corrected, ppb)
+  Table 3 rank 11 (id 44, Lake Bosumtwi, 25 cells): full 3.41 -> 6.10; early 4.21 -> 6.70; late 2.81 -> 5.62
+  saved cluster id 11 (id 11, Kpone landfill (approx.), 65 cells): full 11.94 -> 9.99; early nan -> nan; late 11.94 -> 9.94
+Regression coefficients - early: b_alb=39.7, b_aot=-257.6, b_alt=0.20, R2=0.196; late: b_alb=47.8, b_aot=-236.4, b_alt=3.31, R2=0.141
+scenes used: early 624, late 546

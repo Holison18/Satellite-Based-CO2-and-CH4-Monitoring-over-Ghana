@@ -1,0 +1,129 @@
+INPUT data/S5P_CH4_HiR/*.nc (file names): 3,545 files;  data/S5P_CH4_HiR/_superseded/*.nc: 75 files
+   (ghg_pipeline.process_folder globs '*.nc' non-recursively, so _superseded is NOT part of the analysis)
+INPUT data\processed\TROPOMI_CH4_ghana.parquet rows=1,636,047
+    lat             float   (not used)
+    lon             float   (not used)
+    time            timestamp[us]
+    value           float   (not used)
+    uncertainty     float   (not used)
+    quality_raw     double   (not used)
+    product         large_string   (not used)
+    gas             large_string   (not used)
+    value_unit      large_string   (not used)
+    quality_pass    bool
+    source_file     large_string
+Unparseable names: top-level 0, superseded 0  [] []
+
+Files in parquet source_file: 2,350; of those on disk top-level: 2,350; only in _superseded: 0; on neither: 0
+Top-level files with 0 Ghana soundings (not in parquet): 1,195
+Rows in parquet: 1,636,047, retained: 863,385
+
+== 1. Manifest ==
+granule files used (top-level): 3,545  (Table 1 says 3,545)
+stream
+NRTI      58
+OFFL    1854
+RPRO    1633
+stream  processor_version
+NRTI    02.09.01               58
+OFFL    02.02.00                1
+        02.04.00              278
+        02.05.00              309
+        02.06.00              353
+        02.07.01               87
+        02.08.00              455
+        02.09.01              371
+RPRO    02.04.00             1599
+        02.06.00               27
+        02.08.00                4
+        02.09.01                3
+start date range: 2019-01-01 11:46:29 .. 2026-09-17 14:36:16
+
+== 2. Orbits with >1 stream ==
+orbits total: 3,490;  in >1 stream: 39
+combinations: stream | NRTI+OFFL    39
+orbit+stream cells with >1 processor version: 0
+same (orbit,start) appearing more than once in top-level: 0
+
+First 20 duplicated orbits:
+  orbit 45813: OFFL v02.09.01 2026-08-16 12:08 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-16 12:51 (2 file(s), 0 retained)
+  orbit 45814: OFFL v02.09.01 2026-08-16 13:50 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-16 14:31 (2 file(s), 0 retained)
+  orbit 45827: OFFL v02.09.01 2026-08-17 11:49 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-17 12:36 (1 file(s), 0 retained)
+  orbit 45828: OFFL v02.09.01 2026-08-17 13:31 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-17 14:16 (1 file(s), 0 retained)
+  orbit 45842: OFFL v02.09.01 2026-08-18 13:11 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-18 13:56 (1 file(s), 0 retained)
+  orbit 45856: OFFL v02.09.01 2026-08-19 12:52 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-19 13:38 (1 file(s), 0 retained)
+  orbit 45870: OFFL v02.09.01 2026-08-20 12:33 (1 file(s), 1 retained) ; NRTI v02.09.01 2026-08-20 13:18 (1 file(s), 0 retained)
+  orbit 45884: OFFL v02.09.01 2026-08-21 12:14 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-21 12:58 (2 file(s), 0 retained)
+  orbit 45898: OFFL v02.09.01 2026-08-22 11:55 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-22 12:43 (1 file(s), 0 retained)
+  orbit 45899: OFFL v02.09.01 2026-08-22 13:37 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-22 14:23 (1 file(s), 0 retained)
+  orbit 45913: OFFL v02.09.01 2026-08-23 13:17 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-23 14:03 (1 file(s), 0 retained)
+  orbit 45927: OFFL v02.09.01 2026-08-24 12:58 (1 file(s), 4 retained) ; NRTI v02.09.01 2026-08-24 13:43 (1 file(s), 8 retained)
+  orbit 45941: OFFL v02.09.01 2026-08-25 12:39 (1 file(s), 36 retained) ; NRTI v02.09.01 2026-08-25 13:23 (2 file(s), 31 retained)
+  orbit 45955: OFFL v02.09.01 2026-08-26 12:20 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-26 13:08 (1 file(s), 0 retained)
+  orbit 45969: OFFL v02.09.01 2026-08-27 12:01 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-27 12:46 (2 file(s), 0 retained)
+  orbit 45970: OFFL v02.09.01 2026-08-27 13:42 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-27 14:26 (2 file(s), 0 retained)
+  orbit 45984: OFFL v02.09.01 2026-08-28 13:23 (1 file(s), 0 retained) ; NRTI v02.09.01 2026-08-28 14:11 (1 file(s), 0 retained)
+  orbit 45998: OFFL v02.09.01 2026-08-29 13:04 (1 file(s), 30 retained) ; NRTI v02.09.01 2026-08-29 13:51 (1 file(s), 42 retained)
+  orbit 46012: OFFL v02.09.01 2026-08-30 12:45 (1 file(s), 32 retained) ; NRTI v02.09.01 2026-08-30 13:31 (1 file(s), 34 retained)
+  orbit 46026: OFFL v02.09.01 2026-08-31 12:26 (1 file(s), 70 retained) ; NRTI v02.09.01 2026-08-31 13:11 (2 file(s), 23 retained)
+
+== 3. Rule: keep best stream per orbit (RPRO>OFFL>NRTI) ==
+files removed: 54   files kept: 3,491  (all granules of the winning stream are kept, as extract_tropomi_scenes.py does)
+removed by stream: {'NRTI': 54}
+removed files that have Ghana soundings in the parquet: 24
+retrieved soundings in removed files: 1,668; retained (QC-passed): 177
+Table 1 retained = 863,385 (all files incl. removed ones) -> retained after rule = 863,208
+[for reference] literal 'one FILE per orbit' would keep only 3,490 files for 3,490 orbits (orbits normally hold several granules, so the rule is applied per orbit-stream)
+removed files whose time span overlaps a kept file of the same orbit: 54 of 54
+
+WP1_manifest.csv: 3,620 rows (3,545 analysis files + 75 _superseded files, flagged by `location`)
+
+== 4. Quarter x stream x version == (45 rows; period = quarter of granule start time, UTC)
+quarter stream processor_version  files  retained_soundings  retrieved_soundings  files_kept_by_rule  retained_kept_by_rule
+ 2019Q1   RPRO          02.04.00    113               47621                78600                 113                  47621
+ 2019Q2   RPRO          02.04.00    110                1334                10892                 110                   1334
+ 2019Q3   RPRO          02.04.00    108                 259                 2793                 108                    259
+ 2019Q4   RPRO          02.04.00    113               42055                74324                 113                  42055
+ 2020Q1   RPRO          02.04.00    113               82078               125889                 113                  82078
+ 2020Q2   RPRO          02.04.00    112                4470                18529                 112                   4470
+ 2020Q3   RPRO          02.04.00    111                 929                 4245                 111                    929
+ 2020Q4   RPRO          02.04.00    114               50569                84760                 114                  50569
+ 2021Q1   RPRO          02.04.00    113               51850                89872                 113                  51850
+ 2021Q2   RPRO          02.04.00    112                7369                22312                 112                   7369
+ 2021Q3   OFFL          02.02.00      1                   0                  484                   1                      0
+ 2021Q3   RPRO          02.04.00    111                1181                 5486                 111                   1181
+ 2021Q4   RPRO          02.04.00    112               36298                76038                 112                  36298
+ 2022Q1   RPRO          02.04.00    113               57848                99477                 113                  57848
+ 2022Q2   RPRO          02.04.00    113                2313                15641                 113                   2313
+ 2022Q3   OFFL          02.04.00     76                  27                39325                  76                     27
+ 2022Q3   RPRO          02.04.00     31                  17                  686                  31                     17
+ 2022Q3   RPRO          02.06.00      8                  21                  186                   8                     21
+ 2022Q4   OFFL          02.04.00    115               50202                87612                 115                  50202
+ 2023Q1   OFFL          02.04.00     87               43653                75367                  87                  43653
+ 2023Q1   OFFL          02.05.00     24                1712                 5991                  24                   1712
+ 2023Q2   OFFL          02.05.00    114                2896                19206                 114                   2896
+ 2023Q3   OFFL          02.05.00    114                 193                36803                 114                    193
+ 2023Q4   OFFL          02.05.00     57                9580                25267                  57                   9580
+ 2023Q4   OFFL          02.06.00     47               41597                60956                  47                  41597
+ 2023Q4   RPRO          02.06.00     13                 892                 3983                  13                    892
+ 2024Q1   OFFL          02.06.00    108               73320               112789                 108                  73320
+ 2024Q1   RPRO          02.06.00      5                2741                 3309                   5                   2741
+ 2024Q2   OFFL          02.06.00    113                2038                18037                 113                   2038
+ 2024Q2   RPRO          02.06.00      1                   0                    0                   1                      0
+ 2024Q3   OFFL          02.06.00     85                  61                 1131                  85                     61
+ 2024Q3   OFFL          02.07.01     29                  44                 1072                  29                     44
+ 2024Q4   OFFL          02.07.01     58               16180                27621                  58                  16180
+ 2024Q4   OFFL          02.08.00     56               76412                97479                  56                  76412
+ 2025Q1   OFFL          02.08.00    112               62015               102928                 112                  62015
+ 2025Q2   OFFL          02.08.00    114                4426                16184                 114                   4426
+ 2025Q3   OFFL          02.08.00    111                 272                 2299                 111                    272
+ 2025Q3   RPRO          02.08.00      4                   0                   97                   4                      0
+ 2025Q4   OFFL          02.08.00     62               10587                27645                  62                  10587
+ 2025Q4   OFFL          02.09.01     50               23549                39712                  50                  23549
+ 2025Q4   RPRO          02.09.01      3                   0                   19                   3                      0
+ 2026Q1   OFFL          02.09.01    113               49090                94451                 113                  49090
+ 2026Q2   OFFL          02.09.01    113                5152                21772                 113                   5152
+ 2026Q3   NRTI          02.09.01     58                 177                 1685                   4                      0
+ 2026Q3   OFFL          02.09.01     95                 357                 3093                  95                    357
+
+checks: files 3,545; retained 863,385

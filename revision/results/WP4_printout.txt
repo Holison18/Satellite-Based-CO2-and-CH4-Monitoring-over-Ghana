@@ -1,0 +1,64 @@
+INPUT data\processed\OCO-3_CO2_ghana.parquet rows=84,059
+    lat             float
+    lon             float
+    time            timestamp[ns]
+    value           float
+    uncertainty     float
+    quality_raw     int8
+    operation_mode  int8
+    product         large_string
+    gas             large_string
+    value_unit      large_string
+    quality_pass    bool
+    source_file     large_string
+SAM retained: 1,359; within 0.3 deg of centre: 538 on 12 dates (manuscript: 538 / 12)
+
+      date year_month  urban_mean  urban_n  urban_sd  bg_mean_main  bg_n_main  diff_main  bg_mean_sameday_ring  bg_n_sameday_ring  diff_sameday_ring  bg_mean_south7N  bg_n_south7N  diff_south7N
+2024-10-18    2024-10  420.880005       98      0.75        421.26        290      -0.38                421.37                 31              -0.49           420.44            19          0.44
+2024-10-22    2024-10  420.500000       58      1.13        421.26        290      -0.76                420.75                  7              -0.26           420.44            19          0.06
+2024-11-27    2024-11  423.140015       91      0.97        421.16          1       1.98                423.56                123              -0.42           421.16             1          1.98
+2024-12-01    2024-12  425.709991       21      0.60        424.83       1750       0.88                426.58                  6              -0.87              NaN             0           NaN
+2024-12-21    2024-12  426.649994       56      0.98        424.83       1750       1.81                426.23                255               0.42              NaN             0           NaN
+2025-06-30    2025-06  426.170013        2      0.90        425.71         31       0.46                   NaN                  0                NaN           425.79            29          0.38
+2025-07-17    2025-07  424.390015        7      0.90        422.74          6       1.65                423.17                 71               1.22              NaN             0           NaN
+2025-09-19    2025-09  424.510010        1       NaN        420.70        341       3.81                422.72                  7               1.79           421.27             2          3.24
+2025-11-16    2025-11  424.230011        4      0.64        424.32        293      -0.09                424.49                  2              -0.26           420.66            85          3.57
+2025-11-20    2025-11  423.660004       54      0.80        424.32        293      -0.66                423.72                 25              -0.06           420.66            85          3.00
+2025-11-24    2025-11  424.929993      132      0.53        424.32        293       0.61                424.30                161               0.63           420.66            85          4.26
+2026-05-17    2026-05  429.570007       14      0.94           NaN          0        NaN                428.47                 10               1.10              NaN             0           NaN
+
+Pooled check (experiment8b): urban n=538 mean 423.60; background n=2712 mean 423.88 (8 year-months); diff -0.275 ppm, Welch p=0.012
+
+Month composition (urban soundings vs background soundings per year-month):
+         urban_n  bg_n
+ym                    
+2024-10      156   290
+2024-11       91     1
+2024-12       77  1750
+2025-06        2    31
+2025-07        7     6
+2025-09        1   341
+2025-11      190   293
+2026-05       14     0
+Month-stratified difference (urban-count-weighted, months with a background): +0.533 ppm over 524 urban soundings
+
+Loading ERA5 hourly winds (read-only)...
+INPUT data/processed/covariates/oco3_sam_accra.csv rows=6 (comparison only: contrast_ppm)
+
+Wind-rotated scenes (6 selected; usable = >=5 soundings in both boxes):
+                                                    scene                          time  n_retained_scene  wind10m_ms  wind_from_deg  n_down  n_up  downwind_mean  upwind_mean  difference_ppm  se_ppm  usable  sd_down  sd_up  welch_t  p_two_sided  p_one_sided_downwind_higher
+oco3_LtCO2_241018_B11072Ar_241216155049s.nc4_202410181410 2024-10-18 14:11:10.573000669               166       4.065        199.011       2    54            NaN          NaN             NaN     NaN   False      NaN    NaN      NaN          NaN                          NaN
+oco3_LtCO2_241022_B11072Ar_241216155134s.nc4_202410221233 2024-10-22 12:33:40.228993893                65       3.648        183.945      12    30        420.768      420.168           0.599   0.370    True    1.038  1.185    1.622        0.118                        0.059
+oco3_LtCO2_241127_B11072Ar_250116185421s.nc4_202411271058 2024-11-27 10:59:41.133006572               214       1.795        264.909      17    31        422.964      423.164          -0.200   0.296    True    0.947  1.037   -0.677        0.503                        0.749
+oco3_LtCO2_250717_B11077Ar_251010002315s.nc4_202507171459 2025-07-17 15:00:47.986020088                78       5.557        195.879       9     0            NaN          NaN             NaN     NaN   False      NaN    NaN      NaN          NaN                          NaN
+oco3_LtCO2_251120_B11077Ar_251223034920s.nc4_202511201305 2025-11-20 13:06:51.153017044                79       3.760        199.019      17    22        424.025      423.637           0.387   0.269    True    0.667  1.011    1.438        0.159                        0.080
+oco3_LtCO2_251124_B11077Ar_251223035219s.nc4_202511241132 2025-11-24 11:33:17.231023073               293       2.387        201.377     114    30        424.746      424.805          -0.059   0.099    True    0.686  0.411   -0.597        0.553                        0.724
+saved contrast_ppm for comparison: nan, 0.599, -0.200, nan, 0.387, -0.059
+
+                                                                                                                analysis  n_dates  mean_diff_ppm    sd    se  ci95_lo  ci95_hi     t   df  p_t_two_sided  p_wilcoxon_two_sided  n_positive                                                                                                          note
+per-date: month-matched Ghana nadir+glint background (12 dates with urban soundings; dates lacking a background dropped)       11          0.846 1.382 0.417   -0.083    1.774 2.029 10.0          0.070                 0.102         7.0 11 of 12 dates have a background (2026-05 has no nadir/glint soundings); background n per month ranges 1-1750
+                                                             background = same-day SAM soundings 0.3-1.0 deg from centre       11          0.256 0.840 0.253   -0.309    0.820 1.009 10.0          0.337                 0.520         5.0                                                   11 of 12 dates have same-day ring soundings; min ring n = 2
+                                                                   background = nadir/glint south of 7N, same year-month        8          2.116 1.640 0.580    0.745    3.487 3.648  7.0          0.008                 0.008         8.0                                                           months without background excluded: 4; min bg n = 0
+                                                             reference: pooled sounding-level Welch (reported -0.28 ppm)       12         -0.275   NaN   NaN      NaN      NaN   NaN  NaN          0.012                   NaN         NaN                                urban n=538, background n=2712 in 8 year-months; soundings as units, not dates
+                                     reference: month-stratified pooled difference (weights = urban soundings per month)        7          0.533   NaN   NaN      NaN      NaN   NaN  NaN            NaN                   NaN         NaN                    524 urban soundings in 7 months with a background; no test (months, not independent units)
+                                                   mean of usable wind-rotated scene differences (downwind - upwind box)        4          0.182 0.374 0.187   -0.414    0.778 0.972  3.0          0.403                   NaN         NaN                         scene-level SEs in WP4_wind_scenes.csv; saved Table S2 used a one-sided test (p=0.20)

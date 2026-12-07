@@ -1,0 +1,48 @@
+INPUT data/gadm41_GHA_shp/gadm41_GHA_1.shp records=16; NAME_1 used for regions
+INPUT revision/results/WP1_manifest.csv rows=3,620 (used: file, location, kept_by_rule)
+INPUT data\processed\TROPOMI_CH4_ghana.parquet rows=1,636,047; columns lat:float, lon:float, time:timestamp[us], value:float(unused), uncertainty:float(unused), quality_raw:double(unused), product:large_string(unused), gas:large_string(unused), value_unit:large_string(unused), quality_pass:bool, source_file:large_string
+  TROPOMI: 863,167 retained soundings in window; without region/zone (outside admin-1 polygons): 0
+INPUT data\processed\OCO-2_CO2_ghana.parquet rows=130,987; columns lat:float, lon:float, time:timestamp[ns], value:float(unused), uncertainty:float(unused), quality_raw:int8(unused), operation_mode:int8(unused), product:large_string(unused), gas:large_string(unused), value_unit:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+  OCO-2: 26,278 retained soundings in window; without region/zone (outside admin-1 polygons): 0
+INPUT data\processed\OCO-3_CO2_ghana.parquet rows=84,059; columns lat:float, lon:float, time:timestamp[ns], value:float(unused), uncertainty:float(unused), quality_raw:int8(unused), operation_mode:int8(unused), product:large_string(unused), gas:large_string(unused), value_unit:large_string(unused), quality_pass:bool, source_file:large_string(unused)
+  OCO-3: 18,557 retained soundings in window; without region/zone (outside admin-1 polygons): 0
+
+Local gaps (cell x zone units; gap statistics need >= 2 dates):
+     zone product  n_cells  n_cells_with_gap_stats  median_of_median_gap  median_of_p90_gap  median_of_longest_gap  median_n_dates  min_n_dates  max_n_dates
+    South   OCO-2       82                      53                 384.0              672.0                  736.0             2.0            1           18
+    South   OCO-3      101                      56                 410.5              726.2                  820.0             2.0            1           15
+    South TROPOMI      159                     156                   3.0               32.0                  319.5           124.0            1          295
+   Middle   OCO-2       62                      40                 352.0              684.8                  736.0             2.0            1           12
+   Middle   OCO-3       72                      45                 345.5              442.9                  468.0             2.0            1            6
+   Middle TROPOMI       95                      94                   2.0               12.0                  263.0           267.0            1          441
+    North   OCO-2      146                     125                 368.0              659.2                  736.0             5.0            1           20
+    North   OCO-3      157                     138                 330.0              655.8                  799.5             4.0            1           14
+    North TROPOMI      172                     170                   1.0                8.2                  182.0           491.0            1          631
+All zones   OCO-2      290                     218                 368.0              659.2                  736.0             3.0            1           20
+All zones   OCO-3      330                     239                 336.0              612.0                  732.0             2.0            1           15
+All zones TROPOMI      426                     420                   2.0               14.0                  259.5           234.5            1          631
+INPUT data\processed\covariates\sounding_cells_region_month.parquet rows=3,355 (only to cross-check eligible counts)
+
+Single-day region-months:
+                                                        0          1          2
+product                                           TROPOMI      OCO-2      OCO-3
+gas                                                   CH4        CO2        CO2
+rule                                            n_pass>=5  n_pass>=5  n_pass>=5
+region_months_with_any_retained                      1131        366        225
+eligible_region_months                                982        258        158
+eligible_on_one_day                                    76        158         80
+pct_eligible_on_one_day                               7.7       61.2       50.6
+eligible_on_2_days                                    111         77         50
+eligible_on_3_to_4_days                               162         23         23
+median_days_per_eligible                              7.0        1.0        1.0
+variant_min_days                                       10          5          5
+variant_remaining                                     393          0          5
+variant_removed                                       589        258        153
+pct_remaining                                        40.0        0.0        3.2
+remaining_if_min_days_2                               906        100         78
+pct_remaining_if_min_days_2                          92.3       38.8       49.4
+remaining_if_min_days_3                               795         23         28
+pct_remaining_if_min_days_3                          81.0        8.9       17.7
+regions_remaining_if_min_days_3                        16          7         10
+regions_remaining_if_min_days_2                        16         13         16
+eligible_in_existing_cells_file_for_crosscheck        990        258        158

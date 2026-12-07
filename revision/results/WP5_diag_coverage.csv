@@ -1,0 +1,7 @@
+box,half,scenes_with_pixels,pixels,qa_gt_0_5,qa_and_finite_xch4,with_albedo,with_aot,with_all_covariates
+Kumasi control (6.68N -1.64E),early,196,1319,625,625,625,625,625
+Kumasi control (6.68N -1.64E),late,203,1473,790,790,790,790,790
+"cluster id 11 (Kpone, 5.80N 0.40E)",early,482,2592,375,375,375,375,375
+"cluster id 11 (Kpone, 5.80N 0.40E)",late,413,3278,950,950,950,950,950
+"cluster id 51 (Kpong, 6.70N -0.19E)",early,363,1823,45,45,45,45,45
+"cluster id 51 (Kpong, 6.70N -0.19E)",late,399,3752,1560,1560,1560,1560,1560

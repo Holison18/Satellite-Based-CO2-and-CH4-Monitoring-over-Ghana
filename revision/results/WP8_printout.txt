@@ -1,0 +1,18 @@
+
+=== Figure 4: fig3_seasonal_retention ===
+INPUT data\processed\GOSAT-2_CH4_ghana.parquet: 699 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[us], quality_pass:bool
+INPUT data\processed\GOSAT-2_CO2_ghana.parquet: 699 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[us], quality_pass:bool
+INPUT data\processed\GOSAT_CH4_ghana.parquet: 103 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[us], quality_pass:bool
+INPUT data\processed\GOSAT_CO2_ghana.parquet: 123 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[us], quality_pass:bool
+INPUT data\processed\OCO-2_CO2_ghana.parquet: 130,987 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[ns], quality_pass:bool
+INPUT data\processed\OCO-3_CO2_ghana.parquet: 84,059 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[ns], quality_pass:bool
+INPUT data\processed\TROPOMI_CH4_ghana.parquet: 1,636,047 rows; columns/dtypes (as loaded, subset requested): product:str, gas:str, time:datetime64[us], quality_pass:bool
+
+=== Figures 6 and S1: experiment6 data prep (identical to its __main__ block, lines 288-311) ===
+INPUT data\processed\covariates\ndvi_monthly_ghana.parquet: 1,580 rows; columns/dtypes (as loaded): level:str, region:str, year:int64, month:int64, ndvi_mean:float64, evi_mean:float64, n_pixels:int64, region_pixels:int64, frac_good:float64, clear_frac:float64, complete:bool
+INPUT data\processed\covariates\era5_monthly_ghana.parquet: 1,564 rows; columns/dtypes (as loaded): level:str, region:str, year:int64, month:int64, u10_ms:float64, v10_ms:float64, wind_speed_of_mean_ms:float64, wind_dir_from_deg:float64, tcc_frac:float64, tcwv_kgm2:float64
+INPUT data\processed\covariates\sounding_cells_region_month.parquet: 3,355 rows; columns/dtypes (as loaded): region:str, year:int32, month:int32, n_total:int64, n_pass:int64, value_mean:float64, product:str, gas:str
+derived table cov: 276 rows; columns zone:str, year:int64, month:int64, tcc_frac:float64, wind_speed_of_mean_ms:float64, u10_ms:float64, v10_ms:float64, tcwv_kgm2:float64, tcc10:float64, ws:float64, tcc_clim:float64, tcc_anom:float64, ws_clim:float64, ws_anom:float64, n_pixels:int64, region_pixels:int64, ndvi:float64, frac_good:float64, clear_frac:float64, ndvi_clim:float64, ndvi_anom:float64
+derived table cells (zone x product x year x month): 1051 rows; columns product:str, gas:str, zone:str, year:int32, month:int32, n_total:int64, n_pass:int64, value_mean:float64, tcc_frac:float64, wind_speed_of_mean_ms:float64, u10_ms:float64, v10_ms:float64, tcwv_kgm2:float64, tcc10:float64, ws:float64, tcc_clim:float64, tcc_anom:float64, ws_clim:float64, ws_anom:float64, n_pixels:int64, region_pixels:int64, ndvi:float64, frac_good:float64, clear_frac:float64, ndvi_clim:float64, ndvi_anom:float64
+
+Saved to C:\Users\Administrator\Desktop\ghana_ghg_data\ghana-ghg-pipeline\revision\results\figures

@@ -1,0 +1,354 @@
+WP0-A inventory of processed tables under data/ (read-only)
+Excluded as RAW inputs (not processed tables): data/S5P_CH4_HiR/*.nc (+_superseded), data/OCO2_CO2, OCO3_CO2 *.nc4, data/GOSAT_CH4, GOSAT_CO2 *.tar, data/GOSAT2_SWFP *.h5, data/MODIS_NDVI *.hdf, data/era5 *.grib, data/gadm41_GHA_shp
+====================================================================================================
+
+FILE data\processed\GOSAT-2_CH4_ghana.parquet
+  rows: 699
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              double
+    uncertainty        double
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-16 13:16:09.240528  max=2026-05-13 12:58:23.336474  nulls=0
+
+FILE data\processed\GOSAT-2_CO2_ghana.parquet
+  rows: 699
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              double
+    uncertainty        double
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-16 13:16:09.240528  max=2026-05-13 12:58:23.336474  nulls=0
+
+FILE data\processed\GOSAT_CH4_ghana.parquet
+  rows: 103
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-04 13:30:04.196000  max=2026-03-26 12:49:48.349000  nulls=0
+
+FILE data\processed\GOSAT_CO2_ghana.parquet
+  rows: 123
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-04 13:30:04.196000  max=2026-03-26 12:49:48.349000  nulls=0
+
+FILE data\processed\OCO-2_CO2_ghana.parquet
+  rows: 130,987
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[ns]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    operation_mode     int8
+    product            large_string
+    gas                large_string
+    value_unit         large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-01-14 13:32:24.921000242  max=2026-03-31 13:26:15.002025126  nulls=0
+
+FILE data\processed\OCO-3_CO2_ghana.parquet
+  rows: 84,059
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[ns]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    operation_mode     int8
+    product            large_string
+    gas                large_string
+    value_unit         large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-08-08 10:07:57.741993904  max=2026-06-27 09:53:02.977022171  nulls=0
+
+FILE data\processed\TROPOMI_CH4_ghana.parquet
+  rows: 1,636,047
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              float
+    uncertainty        float
+    quality_raw        double
+    product            large_string
+    gas                large_string
+    value_unit         large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-01-01 12:45:53.666000  max=2026-09-16 13:17:14.841000  nulls=0
+
+FILE data\processed\covariates\cross_instrument_metrics.csv
+  rows: 7
+  columns/dtypes:
+    gas                          str
+    product                      str
+    soundings                    int64
+    days                         int64
+    median_gap                   float64
+    p90_gap                      float64
+    max_gap                      int64
+    months_covered_pct           float64
+    wet_day_pct                  float64
+    regions_reached              int64
+    median_uncertainty           float64
+    growth                       float64
+    growth_lo                    float64
+    growth_hi                    float64
+    resid_sd                     float64
+    dlm_growth                   float64
+    dlm_se                       float64
+    dlm_lo                       float64
+    dlm_hi                       float64
+    vs_ref_n_days                float64
+    vs_ref_mean                  float64
+    vs_ref_ci_lo                 float64
+    vs_ref_ci_hi                 float64
+    vs_ref_sd                    float64
+    vs_ref_drift                 float64
+    vs_ref_drift_lo              float64
+    vs_ref_drift_hi              float64
+  [date-like col] days: min=53  max=1459
+  [date-like col] months_covered_pct: min=23.33333333333333  max=98.88888888888889
+  [date-like col] wet_day_pct: min=3.076923076923077  max=48.06629834254144
+  [date-like col] vs_ref_n_days: min=34.0  max=83.0
+
+FILE data\processed\covariates\cross_instrument_pairs.csv
+  rows: 9
+  columns/dtypes:
+    gas                          str
+    target                       str
+    other                        str
+    n_days                       int64
+    mean                         float64
+    ci_lo                        float64
+    ci_hi                        float64
+    sd                           float64
+    drift                        float64
+    drift_lo                     float64
+    drift_hi                     float64
+  [date-like col] n_days: min=12  max=83
+
+FILE data\processed\covariates\cross_instrument_sensitivity.csv
+  rows: 27
+  columns/dtypes:
+    gas                          str
+    product                      str
+    reference                    str
+    dt_days                      int64
+    radius_km                    int64
+    n_days                       int64
+    mean                         float64
+    ci_lo                        float64
+    ci_hi                        float64
+    sd                           float64
+  [date-like col] dt_days: min=0  max=7
+  [date-like col] n_days: min=8  max=128
+
+FILE data\processed\covariates\era5_monthly_ghana.parquet
+  rows: 1,564
+  columns/dtypes:
+    level              large_string
+    region             large_string
+    year               int64
+    month              int64
+    u10_ms             double
+    v10_ms             double
+    wind_speed_of_mean_ms double
+    wind_dir_from_deg  double
+    tcc_frac           double
+    tcwv_kgm2          double
+  [date col] year: min=2019  max=2026  nulls=0
+  [date col] month: min=1  max=12  nulls=0
+
+FILE data\processed\covariates\ndvi_monthly_ghana.parquet
+  rows: 1,580
+  columns/dtypes:
+    level              large_string
+    region             large_string
+    year               int64
+    month              int64
+    ndvi_mean          double
+    evi_mean           double
+    n_pixels           int64
+    region_pixels      int64
+    frac_good          double
+    clear_frac         double
+    complete           bool
+  [date col] year: min=2019  max=2026  nulls=0
+  [date col] month: min=1  max=12  nulls=0
+
+FILE data\processed\covariates\oco3_sam_accra.csv
+  rows: 6
+  columns/dtypes:
+    scene                        str
+    time                         str
+    n_pass                       int64
+    n_upwind                     int64
+    n_downwind                   int64
+    u10_ms                       float64
+    wind_from_deg                float64
+    bg_ppm                       float64
+    contrast_ppm                 float64
+    p_contrast                   float64
+    Q_Mt_yr                      float64
+    Q_sd_Mt_yr                   float64
+    Q_u10                        float64
+    Q_u100                       float64
+    Q_upl                        float64
+  [date-like col] time: min=2024-10-18 14:11:10.573000669  max=2025-11-24 11:33:17.231023073
+
+FILE data\processed\covariates\oco_xco2_anomaly_grid.csv
+  rows: 175
+  columns/dtypes:
+    i                            int64
+    j                            int64
+    mean                         float64
+    std                          float64
+    count                        int64
+    t                            float64
+    p                            float64
+    q                            float64
+    lon                          float64
+    lat                          float64
+  (no date/time column)
+
+FILE data\processed\covariates\sounding_cells_region_month.parquet
+  rows: 3,355
+  columns/dtypes:
+    region             large_string
+    year               int32
+    month              int32
+    n_total            int64
+    n_pass             int64
+    value_mean         double
+    product            large_string
+    gas                large_string
+  [date col] year: min=2019  max=2026  nulls=0
+  [date col] month: min=1  max=12  nulls=0
+
+FILE data\processed\covariates\tropomi_ch4_anomalies.parquet
+  rows: 2,910,892
+  columns/dtypes:
+    orbit              int64
+    time               timestamp[us]
+    lat                float
+    lon                float
+    dx                 double
+    dx_c               double
+    dalb               double
+    daot               double
+  [date col] time: min=2019-01-01 12:45:52.586000  max=2026-09-14 13:55:20.499000  nulls=0
+
+FILE data\processed\covariates\tropomi_ch4_hotspots.csv
+  rows: 12
+  columns/dtypes:
+    cluster                      int64
+    lat                          float64
+    lon                          float64
+    cells                        int64
+    area_km2                     float64
+    mean_enh_corr_ppb            float64
+    peak_enh_corr_ppb            float64
+    mean_enh_raw_ppb             float64
+    max_t                        float64
+    median_scenes                int64
+    frac_water                   float64
+    frac_near_water              float64
+    mean_dalb                    float64
+    mean_daot                    float64
+    nearest_place                str
+    dist_km                      float64
+    flag_water                   bool
+    flag_albedo                  bool
+    flag_aerosol                 bool
+    artefact_flag                str
+  (no date/time column)
+
+FILE data\processed\covariates\tropomi_ch4_oversampled.npz  (gridded arrays, not a table)
+    lon0         shape=() dtype=float64
+    lat0         shape=() dtype=float64
+    res          shape=() dtype=float64
+    water        shape=(335, 240) dtype=float64
+    inside       shape=(335, 240) dtype=bool
+    mean_raw     shape=(335, 240) dtype=float64
+    mean_c       shape=(335, 240) dtype=float64
+    t            shape=(335, 240) dtype=float64
+    p            shape=(335, 240) dtype=float64
+    mean_c_dry   shape=(335, 240) dtype=float64
+    dalb         shape=(335, 240) dtype=float64
+    daot         shape=(335, 240) dtype=float64
+    N            shape=(335, 240) dtype=float64
+    N_dry        shape=(335, 240) dtype=float64
+    q            shape=(335, 240) dtype=float64
+
+FILE GROUP data/processed/tropomi_scenes/orbit_*.parquet  (3490 files, one per orbit)
+  total rows: 5,324,943   non-empty files: 2897   distinct schemas: 2
+  schema shared by 2897 files:
+    scanline           int64
+    ground_pixel       int64
+    lat                float
+    lon                float
+    xch4               double
+    xch4_precision     double
+    qa                 double
+    albedo_swir        double
+    aot_swir           double
+    chi2_swir          double
+    surface_altitude   double
+    cloud_frac_swir    double
+    sza                double
+    lat_c0             float
+    lat_c1             float
+    lat_c2             float
+    lat_c3             float
+    lon_c0             float
+    lon_c1             float
+    lon_c2             float
+    lon_c3             float
+    time               timestamp[us]
+    granule            large_string
+    orbit              int64
+  schema shared by 593 files:
+    orbit              int64
+  [date col] time: min=2019-01-01 12:45:51.506000  max=2026-09-16 13:18:06.920000
+
+Wrote revision\results\WP0_inventory.txt

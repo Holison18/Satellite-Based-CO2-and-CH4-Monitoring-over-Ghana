@@ -1,0 +1,17 @@
+netCDF4
+h5py
+pandas
+numpy
+shapely
+pyshp
+pyarrow
+matplotlib
+scipy
+statsmodels
+cdsapi
+xarray
+cfgrib
+ecmwflibs
+pyhdf
+paramiko
+requests

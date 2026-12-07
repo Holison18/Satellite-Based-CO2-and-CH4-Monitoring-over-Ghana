@@ -1,0 +1,7 @@
+series,gas,unit,window,min_soundings_per_ym,n_year_months,cal_months_present,published_amp,raw_amp,raw_max_val,raw_min_val,raw_month_max,raw_month_min,wp2_trend_b_per_yr,detrended_amp,detrended_max_val,detrended_min_val,detrended_month_max,detrended_month_min,diff_detrended_minus_raw,wp2_A1_new_ref
+TROPOMI,CH4,ppb,all_rows (Jan 2019-Sep 2026),10,90,12,41.6,33.0356,1918.1354,1885.0997,10,8,10.004674,35.656,1880.201,1844.545,10,8,2.6203,33.0061
+TROPOMI,CH4,ppb,Jan 2019-Aug 2026 (dedup),10,89,12,41.6,32.8617,1918.1354,1885.2737,10,8,10.004674,35.4819,1880.201,1844.7191,10,8,2.6202,33.0061
+TROPOMI,CH4,ppb,pre-Aug 2026 (<2026-08-01),10,88,12,41.6,41.2134,1918.1354,1876.922,10,8,10.004674,37.8784,1880.201,1842.3226,10,8,-3.335,33.0061
+OCO pooled,CO2,ppm,all_rows (Jan 2019-Jun 2026),5,71,12,10.2,10.1586,423.4465,413.288,5,8,2.572023,8.3792,412.1516,403.7724,4,9,-1.7793,8.0444
+OCO-2,CO2,ppm,all_rows (Jan 2019-Mar 2026),5,63,12,8.1,8.1184,421.3743,413.2559,5,8,2.574986,7.48,412.1643,404.6843,4,9,-0.6384,7.9977
+OCO-3,CO2,ppm,all_rows (Aug 2019-Jun 2026),5,43,12,16.7,16.7064,428.5099,411.8036,4,8,2.562222,9.2895,412.3893,403.0998,4,9,-7.4169,8.2815

@@ -1,0 +1,51 @@
+INPUT data\processed\TROPOMI_CH4_ghana.parquet rows=1,636,047: lat:float, lon:float, time:timestamp[us], value:float, uncertainty:float, quality_raw:double, product:large_string, gas:large_string, value_unit:large_string, quality_pass:bool, source_file:large_string
+INPUT data\processed\covariates\tropomi_ch4_anomalies.parquet rows=2,910,892: orbit:int64, time:timestamp[us], lat:float, lon:float, dx:double, dx_c:double, dalb:double, daot:double
+INPUT data/processed/covariates/tropomi_ch4_oversampled.npz: water (335, 240) float64, lon0=-3.4, lat0=4.6, res=0.02
+INPUT data/gadm41_GHA_shp/gadm41_GHA_1.shp: 16 regions
+
+=== (a) as published (experiment4 functions, unchanged) ===
+
+(b) cells=990; variance components {month: 64.1, year: 585.6, year_month: 48.6}, residual 75.7
+
+QC-passed soundings 863,385; matched to a per-pixel albedo/aerosol anomaly: 845,362 (97.9%); unmatched 18,023 are kept (anomaly unknown)
+  |dALB|>0.01: 448,842; |dAOT|>0.01: 382,524; either: 618,873
+  soundings outside the water-mask grid: 0
+
+=== (c) MODIS water mask, as hotspot analysis ===
+  within 0.1 deg of water: 30,248; excluded by water or anomaly: 625,133; kept 238,252 of 863,385
+  cells with n>=5: 930; regions represented: 16/16
+  variance components {month: 73.3, year: 595.6, year_month: 54.3}, residual 67.1
+
+=== (c2) sea counted as water too ===
+  within 0.1 deg of water: 33,185; excluded by water or anomaly: 626,845; kept 236,540 of 863,385
+  cells with n>=5: 903; regions represented: 16/16
+  variance components {month: 68.7, year: 570.8, year_month: 62.0}, residual 67.9
+
+Regional effects (deviation from all-region mean, ppb) and ranks (1 = highest):
+                      est                                                                                rank                                                                        
+fit           a_published b_plus_year_month_RE c_excl_water_albedo_aerosol c2_as_c_sea_also_water a_published b_plus_year_month_RE c_excl_water_albedo_aerosol c2_as_c_sea_also_water
+region                                                                                                                                                                               
+Greater Accra        8.21                 8.90                        6.54                   5.65           1                    1                           1                      1
+Western              4.17                 3.50                        2.51                   2.15           2                    3                           3                      3
+Central              4.15                 4.38                        4.22                   2.42           3                    2                           2                      2
+Northern             1.48                 1.37                        1.34                   1.68           4                    4                           5                      4
+Western North        0.85                 0.82                        1.30                   1.51           5                    5                           6                      5
+North East           0.39                 0.26                        0.27                   0.62           6                    7                           8                      8
+Volta                0.22                 0.60                        1.68                   0.75           7                    6                           4                      7
+Upper East          -0.28                -0.47                       -0.73                  -0.49           8                    8                           9                      9
+Oti                 -0.52                -1.44                        1.04                   1.38           9                   10                           7                      6
+Ashanti             -0.61                -0.82                       -1.71                  -1.33          10                    9                          11                     11
+Bono East           -1.69                -1.90                       -1.55                  -1.22          11                   12                          10                     10
+Ahafo               -1.88                -1.85                       -2.08                  -1.73          12                   11                          12                     12
+Savannah            -3.09                -3.12                       -2.54                  -2.24          13                   14                          13                     13
+Upper West          -3.48                -3.73                       -3.90                  -3.62          14                   16                          16                     16
+Bono                -3.63                -3.01                       -3.18                  -2.79          15                   13                          14                     15
+Eastern             -4.29                -3.50                       -3.19                  -2.75          16                   15                          15                     14
+
+Greater Accra: a_published +8.21 [+5.56, +10.87] (cells 55); b_plus_year_month_RE +8.90 [+6.64, +11.15] (cells 55); c_excl_water_albedo_aerosol +6.54 [+4.24, +8.84] (cells 47); c2_as_c_sea_also_water +5.65 [+3.14, +8.16] (cells 40)
+
+Rank agreement with (a): b_plus_year_month_RE: Spearman 0.97, Kendall 0.88, regions changing rank 12, max |rank change| 2; c_excl_water_albedo_aerosol: Spearman 0.96, Kendall 0.85, regions changing rank 13, max |rank change| 3; c2_as_c_sea_also_water: Spearman 0.96, Kendall 0.85, regions changing rank 9, max |rank change| 3
+  CI excludes 0 in a_published: Bono (-3.6), Central (+4.1), Eastern (-4.3), Greater Accra (+8.2), Savannah (-3.1), Upper West (-3.5), Western (+4.2)
+  CI excludes 0 in b_plus_year_month_RE: Bono (-3.0), Central (+4.4), Eastern (-3.5), Greater Accra (+8.9), Savannah (-3.1), Upper West (-3.7), Western (+3.5)
+  CI excludes 0 in c_excl_water_albedo_aerosol: Bono (-3.2), Central (+4.2), Eastern (-3.2), Greater Accra (+6.5), Savannah (-2.5), Upper West (-3.9)
+  CI excludes 0 in c2_as_c_sea_also_water: Bono (-2.8), Eastern (-2.7), Greater Accra (+5.6), Savannah (-2.2), Upper West (-3.6)

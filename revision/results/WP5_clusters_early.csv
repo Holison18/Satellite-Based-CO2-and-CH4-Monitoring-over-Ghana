@@ -1,0 +1,4 @@
+period,cluster,lat,lon,cells,area_km2,mean_enh_corr_ppb,peak_enh_corr_ppb,mean_enh_raw_ppb,max_t,median_scenes,frac_water,frac_near_water,mean_dalb,mean_daot,nearest_place,dist_km,flag_water,flag_albedo,flag_aerosol,artefact_flag
+early,19,6.677,-1.628,96,470.0,7.42,10.25,13.69,9.4,43,0.0,0.0,0.0737,-0.013,Kumasi,1.7,False,True,True,albedo contrast; aerosol contrast
+early,27,7.422,-1.393,42,205.0,6.2,8.01,10.88,10.5,90,0.0,0.0,0.0607,-0.0088,Kumasi,85.0,False,True,False,albedo contrast
+early,35,8.635,-0.002,37,180.0,5.57,6.45,7.58,8.2,115,0.0,0.0,0.0223,-0.0044,Tamale,125.2,False,True,False,albedo contrast

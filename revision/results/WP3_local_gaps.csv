@@ -1,0 +1,13 @@
+zone,product,n_cells,n_cells_with_gap_stats,median_of_median_gap,median_of_p90_gap,median_of_longest_gap,median_n_dates,min_n_dates,max_n_dates
+South,OCO-2,82,53,384.0,672.0,736.0,2.0,1,18
+South,OCO-3,101,56,410.5,726.25,820.0,2.0,1,15
+South,TROPOMI,159,156,3.0,32.0,319.5,124.0,1,295
+Middle,OCO-2,62,40,352.0,684.8000000000001,736.0,2.0,1,12
+Middle,OCO-3,72,45,345.5,442.9000000000001,468.0,2.0,1,6
+Middle,TROPOMI,95,94,2.0,12.0,263.0,267.0,1,441
+North,OCO-2,146,125,368.0,659.2,736.0,5.0,1,20
+North,OCO-3,157,138,330.0,655.75,799.5,4.0,1,14
+North,TROPOMI,172,170,1.0,8.25,182.0,491.0,1,631
+All zones,OCO-2,290,218,368.0,659.2,736.0,3.0,1,20
+All zones,OCO-3,330,239,336.0,612.0,732.0,2.0,1,15
+All zones,TROPOMI,426,420,2.0,14.0,259.5,234.5,1,631

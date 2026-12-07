@@ -1,0 +1,56 @@
+INPUT data\processed\TROPOMI_CH4_ghana.parquet  rows=1,636,047
+    lat                 float   (not used)
+    lon                 float   (not used)
+    time                timestamp[us]
+    value               float
+    uncertainty         float   (not used)
+    quality_raw         double   (not used)
+    product             large_string   (not used)
+    gas                 large_string   (not used)
+    value_unit          large_string   (not used)
+    quality_pass        bool
+    source_file         large_string
+INPUT revision\results\WP1_manifest.csv  rows=3,620
+    file                str
+    location            str
+    stream              str
+    start               datetime64[us]
+    end                 datetime64[us]   (not used)
+    orbit               int64   (not used)
+    collection          int64   (not used)
+    processor_raw       int64   (not used)
+    processor_version   str
+    processing_time     datetime64[us]   (not used)
+    in_parquet          bool   (not used)
+    n_retrieved_ghana   int64   (not used)
+    n_retained_ghana    int64   (not used)
+    kept_by_rule        object
+INPUT data\processed\covariates\cross_instrument_metrics.csv rows=7 (only used for the replication check: dlm_growth, dlm_se of TROPOMI)
+
+QC-passed (qa_value>0.5) soundings: 863,385
+
+REPLICATION of Section 3.3 number (all QC-passed rows, no dedup, no window cut):
+   this script: 9.739 +/- 2.254 -> [5.32, 14.16] ppb/yr
+   stored in cross_instrument_metrics.csv: 9.739 +/- 2.254 -> [5.32, 14.16]
+   variant 'monthly mean of DAILY means' (docstring wording): 9.830 +/- 2.065
+
+Baseline population: QC-passed, after duplicate rule, Jan 2019-Aug 2026: 863,167 soundings (dropped by duplicate rule 177, after Aug 2026 80 incl. overlap)
+
+Step dates (manifest, first granule start): operational OFFL: 02.06.00 2023-11-26, 02.07.01 2024-09-08, 02.08.00 2024-11-16
+                                              any stream     : 02.06.00 2022-08-23, 02.07.01 2024-09-08, 02.08.00 2024-11-16
+
+                      fit  n_soundings first_month last_month  n_months_observed  n_months_span  trend_ppb_per_yr  se_ppb_per_yr  ci95_lo  ci95_hi  step_020600_ppb  step_020600_se  step_020701_ppb  step_020701_se  step_020800_ppb  step_020800_se
+               1_baseline       863167     2019-01    2026-08                 91             92             9.869          2.248    5.463   14.275              NaN             NaN              NaN             NaN              NaN             NaN
+       2_excl_to_5Aug2019       814204     2019-08    2026-08                 84             85             9.775          2.532    4.812   14.739              NaN             NaN              NaN             NaN              NaN             NaN
+              3_RPRO_only       389845     2019-01    2024-02                 47             62            12.032          2.784    6.576   17.488              NaN             NaN              NaN             NaN              NaN             NaN
+    3b_RPRO_0204_campaign       386191     2019-01    2022-07                 43             43            14.886          1.224   12.487   17.285              NaN             NaN              NaN             NaN              NaN             NaN
+    4_baseline_plus_steps       863167     2019-01    2026-08                 91             92            10.867          1.967    7.012   14.723           -3.614           8.882           -0.567           6.267           -1.963           8.297
+4b_steps_first_any_stream       863167     2019-01    2026-08                 91             92             9.501          2.210    5.169   13.833            2.986          10.724           -0.782           7.586            0.368           8.696
+
+notes:
+  1_baseline: QC-passed, duplicate rule, Jan 2019-Aug 2026
+  2_excl_to_5Aug2019: drops 1 Jan-5 Aug 2019
+  3_RPRO_only: all RPRO files incl. 34 scattered RPRO files of versions 02.06.00/02.08.00/02.09.01 after Jul 2022
+  3b_RPRO_0204_campaign: RPRO 02.04.00 only = contiguous reprocessing, 2019-01-01 to 2022-07-25
+  4_baseline_plus_steps: steps at first OFFL date of each version: 02.06.00=2023-11-26; 02.07.01=2024-09-08; 02.08.00=2024-11-16
+  4b_steps_first_any_stream: steps at first date in ANY stream: 02.06.00=2022-08-23; 02.07.01=2024-09-08; 02.08.00=2024-11-16

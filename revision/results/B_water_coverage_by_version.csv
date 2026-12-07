@@ -1,0 +1,44 @@
+box,year,processor_version,scenes_with_pixels,pixels_any_qa,pixels_qa_gt_0_5,streams,frac_qa_gt_0_5
+Kumasi control (6.68N -1.64E),2019,02.04.00,45,279,108,RPRO,0.3871
+Kumasi control (6.68N -1.64E),2020,02.04.00,53,357,231,RPRO,0.6471
+Kumasi control (6.68N -1.64E),2021,02.02.00,1,2,0,OFFL,0.0
+Kumasi control (6.68N -1.64E),2021,02.04.00,42,210,67,RPRO,0.319
+Kumasi control (6.68N -1.64E),2022,02.04.00,55,471,219,"OFFL,RPRO",0.465
+Kumasi control (6.68N -1.64E),2023,02.04.00,17,170,122,OFFL,0.7176
+Kumasi control (6.68N -1.64E),2023,02.05.00,22,143,5,OFFL,0.035
+Kumasi control (6.68N -1.64E),2023,02.06.00,17,145,109,"OFFL,RPRO",0.7517
+Kumasi control (6.68N -1.64E),2024,02.06.00,42,282,146,"OFFL,RPRO",0.5177
+Kumasi control (6.68N -1.64E),2024,02.07.01,5,18,8,OFFL,0.4444
+Kumasi control (6.68N -1.64E),2024,02.08.00,24,208,119,OFFL,0.5721
+Kumasi control (6.68N -1.64E),2025,02.08.00,41,269,152,OFFL,0.5651
+Kumasi control (6.68N -1.64E),2025,02.09.01,8,21,0,OFFL,0.0
+Kumasi control (6.68N -1.64E),2026,02.09.01,27,217,129,OFFL,0.5945
+"cluster id 11 (Kpone, 5.80N 0.40E)",2019,02.04.00,109,454,46,RPRO,0.1013
+"cluster id 11 (Kpone, 5.80N 0.40E)",2020,02.04.00,124,718,127,RPRO,0.1769
+"cluster id 11 (Kpone, 5.80N 0.40E)",2021,02.02.00,1,8,0,OFFL,0.0
+"cluster id 11 (Kpone, 5.80N 0.40E)",2021,02.04.00,121,589,85,RPRO,0.1443
+"cluster id 11 (Kpone, 5.80N 0.40E)",2022,02.04.00,126,822,117,"OFFL,RPRO",0.1423
+"cluster id 11 (Kpone, 5.80N 0.40E)",2022,02.06.00,1,1,0,RPRO,0.0
+"cluster id 11 (Kpone, 5.80N 0.40E)",2023,02.04.00,37,253,50,OFFL,0.1976
+"cluster id 11 (Kpone, 5.80N 0.40E)",2023,02.05.00,64,544,49,OFFL,0.0901
+"cluster id 11 (Kpone, 5.80N 0.40E)",2023,02.06.00,29,330,160,"OFFL,RPRO",0.4848
+"cluster id 11 (Kpone, 5.80N 0.40E)",2024,02.06.00,80,687,218,"OFFL,RPRO",0.3173
+"cluster id 11 (Kpone, 5.80N 0.40E)",2024,02.07.01,25,125,20,OFFL,0.16
+"cluster id 11 (Kpone, 5.80N 0.40E)",2024,02.08.00,32,299,164,OFFL,0.5485
+"cluster id 11 (Kpone, 5.80N 0.40E)",2025,02.08.00,69,472,110,OFFL,0.2331
+"cluster id 11 (Kpone, 5.80N 0.40E)",2025,02.09.01,18,199,119,OFFL,0.598
+"cluster id 11 (Kpone, 5.80N 0.40E)",2026,02.09.01,59,369,60,OFFL,0.1626
+"cluster id 51 (Kpong, 6.70N -0.19E)",2019,02.04.00,76,299,11,RPRO,0.0368
+"cluster id 51 (Kpong, 6.70N -0.19E)",2020,02.04.00,99,430,8,RPRO,0.0186
+"cluster id 51 (Kpong, 6.70N -0.19E)",2021,02.02.00,1,4,0,OFFL,0.0
+"cluster id 51 (Kpong, 6.70N -0.19E)",2021,02.04.00,84,444,12,RPRO,0.027
+"cluster id 51 (Kpong, 6.70N -0.19E)",2022,02.04.00,103,646,14,"OFFL,RPRO",0.0217
+"cluster id 51 (Kpong, 6.70N -0.19E)",2023,02.04.00,27,119,3,OFFL,0.0252
+"cluster id 51 (Kpong, 6.70N -0.19E)",2023,02.05.00,60,504,52,OFFL,0.1032
+"cluster id 51 (Kpong, 6.70N -0.19E)",2023,02.06.00,30,343,179,"OFFL,RPRO",0.5219
+"cluster id 51 (Kpong, 6.70N -0.19E)",2024,02.06.00,61,592,301,"OFFL,RPRO",0.5084
+"cluster id 51 (Kpong, 6.70N -0.19E)",2024,02.07.01,20,199,72,OFFL,0.3618
+"cluster id 51 (Kpong, 6.70N -0.19E)",2024,02.08.00,35,536,400,OFFL,0.7463
+"cluster id 51 (Kpong, 6.70N -0.19E)",2025,02.08.00,86,846,398,OFFL,0.4704
+"cluster id 51 (Kpong, 6.70N -0.19E)",2025,02.09.01,21,198,55,OFFL,0.2778
+"cluster id 51 (Kpong, 6.70N -0.19E)",2026,02.09.01,59,415,100,OFFL,0.241

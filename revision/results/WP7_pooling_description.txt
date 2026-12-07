@@ -1,0 +1,60 @@
+WP7 step 1: how OCO-2 and OCO-3 XCO2 are pooled in the code
+===========================================================
+
+SUMMARY
+There is NO code in the repository that pools OCO-2 and OCO-3 XCO2 into one series to fit a trend (Section 3.3), and no code that applies an
+OCO-3 offset or an OCO-3 indicator. The Section 3.3 XCO2 trend is fitted to each product on its own. The repository pools OCO-2 and OCO-3 in
+only two other places, both described below. For this reason step 2 (refit "the pooled XCO2 trend used in Section 3.3") was NOT run: there is no published
+pooled estimate to reproduce. See the questions at the end.
+
+1. The Section 3.3 XCO2 trend: separate products (scripts/experiment9_cross_instrument.py)
+   Lines 61-62:  PRODUCTS = {"CO2": ["OCO-2", "OCO-3", "GOSAT", "GOSAT-2"], ...}
+   Lines 74:     TREND_ESTIMATOR = {"CO2": "harm", "CH4": "dlm"}
+   Lines 90-96:  def load_passed(product, gas):
+                     df = pd.read_parquet(os.path.join(DATA_DIR, f"{product}_{gas}_ghana.parquet"), columns=[...])
+                     df = df[df["quality_pass"]].drop(columns="quality_pass").reset_index(drop=True)
+   Lines 168-183 (growth_rate): daily = df.groupby("day")["value"].mean() ; X = [1, t, sin/cos annual, sin/cos semi-annual] ; least squares ; day bootstrap CI.
+   In plain English: each product is loaded alone, keeping only quality_pass soundings. For OCO-3 NO operation_mode filter is applied, so Snapshot Area Map
+   (SAM, operation_mode 4) soundings are INCLUDED in the OCO-3 trend. Soundings are averaged to one value per UTC day (an unweighted mean of soundings, so a
+   SAM day with hundreds of soundings counts once), then a linear trend plus annual and semi-annual harmonics is fitted to the daily means by ordinary least
+   squares, with no weights. OCO-2 and OCO-3 are never combined here (published growth: OCO-2 2.54 [2.44, 2.62], OCO-3 2.52 [2.42, 2.62] ppm/yr). The OCO-3
+   minus OCO-2 offset (+0.39 ppm) is measured in the collocation (same file) but is not applied anywhere.
+
+2. Pooled daily anomalies for the hotspot map (scripts/experiment8_co2_hotspots.py, 8A)
+   Lines 75-86:
+       def daily_anomalies():
+           parts = []
+           for product in ("OCO-2", "OCO-3"):
+               d = pd.read_parquet(os.path.join(DATA_DIR, f"{product}_CO2_ghana.parquet"))
+               d = d[d["quality_pass"] & (d["operation_mode"] != 4)].copy()
+               d["day"] = pd.to_datetime(d["time"]).dt.normalize()
+               n = d.groupby("day")["value"].transform("size")
+               d = d[n >= MIN_DAY_SOUNDINGS]
+               d["anom"] = d["value"] - d.groupby("day")["value"].transform("median")
+               ...
+           return pd.concat(parts, ignore_index=True)
+   Lines 89-101 (anomaly_grid): per (product, day, 0.25 deg cell) mean anomaly, then a mean/t-test over those day-cells for each cell.
+   In plain English: the two products are stacked after each one's soundings are converted to anomalies from that product's own daily median (days with
+   >= 20 soundings). The daily-median subtraction removes the seasonal cycle, the growth trend and any constant inter-instrument offset (the docstring says so,
+   lines 12-19), so no explicit offset is needed. SAM soundings are EXCLUDED here (operation_mode != 4: "they would weight Accra-Tema by sampling density alone").
+   Weights: none; each (product, day, cell) mean counts once. This is not a monthly mean and not a trend.
+
+3. Shared colour scale for the regional median maps (scripts/experiment3b_regional_maps.py)
+   Lines 136-139:
+       scales = {gas: class_scale(np.concatenate([m["median"].to_numpy() for (_, g), m in medians.items() if g == gas]))
+                 for gas in {g for _, g in medians}}
+   The 16 OCO-2 and 16 OCO-3 regional medians are concatenated only to compute common quartile breaks, so the two XCO2 maps use one colour scale. The values
+   themselves are never combined, no offset is applied, and SAM soundings are included (only quality_pass is used).
+
+HOW MONTHLY MEANS ARE FORMED
+   Section 3.3's XCO2 trend uses DAILY means of soundings (above), not monthly means; the monthly aggregates appear in experiment9's Figure 14a (monthly mean
+   of daily means per product) and in the DLM used for XCH4. In the WP2 work I formed a pooled OCO series myself (OCO-2 and OCO-3 soundings stacked, day means,
+   then monthly means of day means; SAM included). That is my definition, not the repository's.
+
+STEP 2 NOT RUN - QUESTIONS
+   Because no pooled trend exists in the code, "(a) as published" is undefined. Options: (i) define the pooled series as the stacked soundings of OCO-2 and OCO-3
+   (SAM included), daily means, experiment9's harmonic regression; or (ii) as in (i) with a monthly aggregation; and the manuscript's pooled number (if one exists) is needed
+   to check against. Please tell me which pooled definition the manuscript's Section 3.3 uses, or confirm (i).
+
+STEP 3 (collocation distances) - done: see WP7_collocation_distances.csv (scripts/experiment9_cross_instrument.py collocation, same windows; all 9 pairs
+reproduce the stored collocated-day counts).

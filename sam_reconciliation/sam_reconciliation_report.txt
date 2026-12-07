@@ -1,0 +1,79 @@
+OCO-3 SAM scene reconciliation, Accra-Tema (5.63 N, 0.10 W)
+E8 = scripts/experiment8_co2_hotspots.py (flux/contrast; "Fig 11b" = panel b of figures/fig13_co2_hotspots)
+E8b = scripts/experiment8b_sam_urban.py (urban t-test)
+
+ANSWER IN ONE LINE: sequences and whole dates are identical here. 2024-12-21 is missing because of
+a centroid-distance filter (E8:119-121) that your table did not apply.
+
+1. SCENE UNIT. A gap-defined sequence, split AFTER filtering to SAM mode + quality_pass:
+   E8:108  d = d[(d["operation_mode"] == 4) & d["quality_pass"]].copy()
+   E8:112  d = d.sort_values("time")
+   E8:113  start = d["time"].diff().gt(pd.Timedelta(minutes=2)).cumsum()
+   E8:114  d["scene"] = d["source_file"] + "_" + <first time of the 'start' group>
+   The code allows several scenes per date, but none occurs: the largest gap within any date is 74 s
+   (retained) or 98 s (attempted). Retained soundings form 17 sequences on 17 dates; attempted ones
+   49 sequences on 49 dates; retained membership is the same either way.
+
+2. THRESHOLD. len(g) >= 50 (E8:65, 117-118): all retained soundings in the sequence, anywhere over
+   Ghana; no box or radius. Two more filters follow: unweighted mean lat/lon of those retained
+   soundings within 0.55 deg of Accra-Tema (E8:119-121, planar degrees, comment "~60 km"), and a
+   finite ERA5 10 m u-wind within 1 h (E8:122-126; era5_winds.py:59-80).
+
+3. 2024-12-21. One sequence (S14), retained 12:42:30.080-12:44:32.387 UTC (attempted from
+   12:42:29.188): 2253 attempted / 370 retained / 56 retained within 0.3 deg. It passes 50. Its
+   retained centroid is 0.676 deg away (>0.55), so it is dropped. Wind exists (3.68 m/s from 92 deg).
+   Diagnostic only, NOT part of the analysis: without the filter it would have boxes 11 downwind /
+   23 upwind, contrast +0.305 ppm (p = 0.22), no flux under any wind. Five contrasts would then
+   average +0.21 ppm (one-sided p = 0.12). It is the only >=50 sequence the filter removes.
+   The filter is sensitive: 2024-10-18 passes at 0.528 deg.
+
+4. 2025-07-17. Selected on 78 retained in the whole sequence; centroid 0.434 deg. The 0.3 deg radius
+   is never used in E8. Boxes are wind-rotated about Accra-Tema: downwind 5 < x < 40 km, |y| < 25 km
+   (E8:132); upwind -40 < x < -5 km, |y| < 25 km (E8:133). It has 9 downwind, 0 upwind. No wind
+   gives 2 flux bins with >=5 soundings, so flux is n/a.
+
+5. "n" UNDER EACH DATE: n_pass = len(g) (E8:149, 197), retained soundings in the whole sequence,
+   including those outside both boxes. It is not the number used for the contrast or flux.
+
+6. POPULATIONS
+   (a) Welch (E8b:50-51, 135-136, 145-150): SAM, quality_pass, hypot(dlat, dlon) <= 0.3 deg, all
+       dates, no 50 or sequence rule (n = 538). Background: quality_pass nadir+glint (modes 0, 1)
+       anywhere over Ghana in the same year-months (8; n = 2712). Two-sided, soundings as units.
+   (b) Contrast (E8:127-136): the six selected sequences; ERA5 10 m frame; needs >=5 in each box;
+       mean(dX) downwind minus upwind. Background (E8:129-131): median of ALL retained x < -5 km
+       (no crosswind limit) if >=15, else the sequence's 25th percentile. Per scene: one-sided
+       Welch. Across scenes: one-sided one-sample t-test on the 4 contrasts (E8:223-227).
+   (c) Flux (E8:137-148): same six sequences, re-rotated for each wind (10 m, 100 m, 1000-750 hPa);
+       seven 5 km bins, 5-40 km downwind, |y| < 25 km; bins need >=5, a wind needs >=2 bins.
+       Background stays the 10 m-frame value. Independent of the contrast's 5-per-box rule.
+       Winds are at Accra-Tema, nearest hour to the middle retained sounding.
+
+RECONCILIATION CHECK
+MATCH     Overall 10,468 attempted / 1,359 retained
+MATCH     Accra-Tema dates: 32; 10,306 / 1,358; within 0.3 deg 3,891 / 538
+MISMATCH  "47 other dates": there are 17. Their totals, 162 / 1 (2021-11-22), match.
+MISMATCH  "79 scenes": 49 SAM dates = 49 attempted sequences (17 with any retained sounding).
+          No 2-minute-gap definition gives 79.
+MATCH     All seven key-date rows in your table
+MATCH     12 dates with retained urban soundings
+MATCH     Welch: n = 538, mean 423.60, difference -0.28 ppm, p = 0.012
+MATCH     Six scenes: 10-18 n=166, 10-22 n=65, 11-27 n=214 (2024); 07-17 n=78, 11-20 n=79,
+          11-24 n=293 (2025)
+MATCH     2 lack a contrast (2024-10-18 downwind box 2; 2025-07-17 upwind box 0); 4 usable
+MATCH     5 with a flux under at least one wind
+MATCH     Contrast +0.18 ppm, one-sided p = 0.20; smallest scene p = 0.059 (2024-10-22)
+MATCH     Flux -24.7 to +26.9 Mt CO2/yr; max spread 19.4 (2024-10-22); median 10.3
+MATCH     2024-10-18 (layer wind only) and 2024-11-27 (10 m only) rest on one wind
+Re-running sam_scenes() reproduces data/processed/covariates/oco3_sam_accra.csv.
+
+WORDING TO FIX OR DISCLOSE
+- The scene definition omits that gaps are measured on retained soundings and omits the 0.55 deg
+  centroid filter (also absent from the experiments.md description).
+- 2024-10-18 has no contrast but does contribute a flux (different wind frame and rule).
+- Single-wind "spread" is 0 by construction (np.nanstd, E8:153); it is not zero uncertainty.
+- The saved column n_upwind is the background set (x < -5 km), not the upwind box.
+
+CSV NOTES: one row per attempted-sounding sequence (49); the by-date file has the same values, as
+each date has one sequence. start/end are attempted times. Box counts and wind are filled for every
+sequence with retained soundings (diagnostic if not selected); fluxes only for the six selected.
+Flux units Mt CO2/yr. Columns after ERA5_wind_speed_10m are extras.

@@ -1,0 +1,52 @@
+
+CO2: collocation window +/- 3 day(s), 300 km (experiment9.COLOC)
+INPUT OCO-2_CO2_ghana.parquet via experiment9.load_passed: 26,278 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 181
+INPUT OCO-3_CO2_ghana.parquet via experiment9.load_passed: 18,557 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 142
+  OCO-3 vs OCO-2: 562/1156 units matched, 63 days, 179,704 pairs; distance median 183.0 / p95 283.9 km; |dt| median 24.56 / p95 71.20 h
+INPUT GOSAT_CO2_ghana.parquet via experiment9.load_passed: 123 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 65
+  GOSAT vs OCO-2: 34/65 units matched, 34 days, 12,925 pairs; distance median 197.3 / p95 288.5 km; |dt| median 47.48 / p95 72.40 h
+INPUT GOSAT-2_CO2_ghana.parquet via experiment9.load_passed: 282 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 133
+  GOSAT-2 vs OCO-2: 95/211 units matched, 60 days, 28,695 pairs; distance median 203.4 / p95 288.3 km; |dt| median 24.68 / p95 72.65 h
+  GOSAT vs OCO-3: 24/65 units matched, 24 days, 8,971 pairs; distance median 237.6 / p95 292.4 km; |dt| median 45.36 / p95 73.44 h
+  GOSAT-2 vs OCO-3: 81/211 units matched, 56 days, 18,860 pairs; distance median 177.9 / p95 277.9 km; |dt| median 27.70 / p95 75.96 h
+  GOSAT vs GOSAT-2: 47/65 units matched, 47 days, 144 pairs; distance median 4.5 / p95 294.6 km; |dt| median 47.50 / p95 72.22 h
+
+CH4: collocation window +/- 0 day(s), 50 km (experiment9.COLOC)
+INPUT TROPOMI_CH4_ghana.parquet via experiment9.load_passed: 863,385 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 1459
+INPUT GOSAT_CH4_ghana.parquet via experiment9.load_passed: 103 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 53
+  GOSAT vs TROPOMI: 39/53 units matched, 39 days, 2,915 pairs; distance median 33.2 / p95 48.4 km; |dt| median 0.22 / p95 0.66 h
+INPUT GOSAT-2_CH4_ghana.parquet via experiment9.load_passed: 282 QC-passed soundings; columns ['lat', 'lon', 'time', 'value', 'uncertainty', 'day']; days 133
+  GOSAT-2 vs TROPOMI: 124/211 units matched, 83 days, 7,830 pairs; distance median 33.9 / p95 48.6 km; |dt| median 0.43 / p95 0.98 h
+  GOSAT vs GOSAT-2: 12/53 units matched, 12 days, 30 pairs; distance median 2.6 / p95 5.0 km; |dt| median 0.18 / p95 0.27 h
+
+INPUT data/processed/covariates/cross_instrument_pairs.csv rows=9 columns=['gas', 'target', 'other', 'n_days', 'mean', 'ci_lo', 'ci_hi', 'sd', 'drift', 'drift_lo', 'drift_hi'] (cross-check of collocated days)
+gas  target reference  n_collocated_days   other  n_days  match
+CO2   OCO-3     OCO-2                 63   OCO-2      63   True
+CO2   GOSAT     OCO-2                 34   OCO-2      34   True
+CO2 GOSAT-2     OCO-2                 60   OCO-2      60   True
+CO2   GOSAT     OCO-3                 24   OCO-3      24   True
+CO2 GOSAT-2     OCO-3                 56   OCO-3      56   True
+CO2   GOSAT   GOSAT-2                 47 GOSAT-2      47   True
+CH4   GOSAT   TROPOMI                 39 TROPOMI      39   True
+CH4 GOSAT-2   TROPOMI                 83 TROPOMI      83   True
+CH4   GOSAT   GOSAT-2                 12 GOSAT-2      12   True
+
+gas  target reference  window_days  window_km                                            basis  n_pairs  n_target_units_matched  n_target_units  n_collocated_days  dist_km_median  dist_km_p95  dt_hours_median  dt_hours_p95
+CO2   OCO-3     OCO-2            3        300 all matched target-unit/reference-sounding pairs   179704                     562            1156                 63          182.98       283.90            24.56         71.20
+CO2   OCO-3     OCO-2            3        300       nearest reference sounding per target unit      562                     562            1156                 63          104.05       277.86            46.19         74.22
+CO2   GOSAT     OCO-2            3        300 all matched target-unit/reference-sounding pairs    12925                      34              65                 34          197.34       288.53            47.48         72.40
+CO2   GOSAT     OCO-2            3        300       nearest reference sounding per target unit       34                      34              65                 34          176.96       263.85            47.70         72.45
+CO2 GOSAT-2     OCO-2            3        300 all matched target-unit/reference-sounding pairs    28695                      95             211                 60          203.38       288.25            24.68         72.65
+CO2 GOSAT-2     OCO-2            3        300       nearest reference sounding per target unit       95                      95             211                 60          114.07       263.21            47.59         72.53
+CO2   GOSAT     OCO-3            3        300 all matched target-unit/reference-sounding pairs     8971                      24              65                 24          237.62       292.36            45.36         73.44
+CO2   GOSAT     OCO-3            3        300       nearest reference sounding per target unit       24                      24              65                 24          173.72       270.29            27.15         75.24
+CO2 GOSAT-2     OCO-3            3        300 all matched target-unit/reference-sounding pairs    18860                      81             211                 56          177.95       277.88            27.70         75.96
+CO2 GOSAT-2     OCO-3            3        300       nearest reference sounding per target unit       81                      81             211                 56          128.16       296.72            26.89         74.88
+CO2   GOSAT   GOSAT-2            3        300 all matched target-unit/reference-sounding pairs      144                      47              65                 47            4.52       294.58            47.50         72.22
+CO2   GOSAT   GOSAT-2            3        300       nearest reference sounding per target unit       47                      47              65                 47            3.59       267.10            47.49         72.22
+CH4   GOSAT   TROPOMI            0         50 all matched target-unit/reference-sounding pairs     2915                      39              53                 39           33.19        48.39             0.22          0.66
+CH4   GOSAT   TROPOMI            0         50       nearest reference sounding per target unit       39                      39              53                 39            2.91        32.80             0.33          0.79
+CH4 GOSAT-2   TROPOMI            0         50 all matched target-unit/reference-sounding pairs     7830                     124             211                 83           33.95        48.60             0.43          0.98
+CH4 GOSAT-2   TROPOMI            0         50       nearest reference sounding per target unit      124                     124             211                 83            4.51        31.63             0.50          1.13
+CH4   GOSAT   GOSAT-2            0         50 all matched target-unit/reference-sounding pairs       30                      12              53                 12            2.61         4.98             0.18          0.27
+CH4   GOSAT   GOSAT-2            0         50       nearest reference sounding per target unit       12                      12              53                 12            2.45         4.54             0.17          0.26

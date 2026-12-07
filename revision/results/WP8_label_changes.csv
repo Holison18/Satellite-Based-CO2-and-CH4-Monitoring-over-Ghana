@@ -1,0 +1,7 @@
+figure_in_manuscript,repo_file,source_script,old_text,new_text,where_drawn
+Figure 4,fig3_seasonal_retention,experiment2_seasonal_retention.py,Harmattan (Nov–Mar),dry season (Nov–Mar),panel (b) direct label
+Figure 4,fig3_seasonal_retention,experiment2_seasonal_retention.py,Harmattan,dry season / (Nov–Mar) [two lines],panel (a) shaded band label
+Figure 4,fig3_seasonal_retention,experiment2_seasonal_retention.py,Wet-season ÷ Harmattan retention (log scale),Wet-season ÷ dry season (Nov–Mar) / retention (log scale) [two lines],panel (c) x-axis
+Figure S1,fig8_zonal_availability_vs_cloud,experiment6_zonal_modis.py,MODIS clear-sky share,MODIS good-or-marginal-quality share,legend
+Figure 6,fig9_zonal_seasonal_cycles,experiment6_zonal_modis.py,"MODIS (NDVI, clear-sky, good-quality share)","MODIS (NDVI, good-or-marginal-quality share, good-quality share)",legend (the series label 'MODIS clear-sky share' in the code is not drawn)
+Figure 11b,,,,,NOT DONE: no script draws a wind-sensitivity axis

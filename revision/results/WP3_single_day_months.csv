@@ -1,0 +1,4 @@
+product,gas,rule,region_months_with_any_retained,eligible_region_months,eligible_on_one_day,pct_eligible_on_one_day,eligible_on_2_days,eligible_on_3_to_4_days,median_days_per_eligible,variant_min_days,variant_remaining,variant_removed,pct_remaining,remaining_if_min_days_2,pct_remaining_if_min_days_2,remaining_if_min_days_3,pct_remaining_if_min_days_3,regions_remaining_if_min_days_3,regions_remaining_if_min_days_2,eligible_in_existing_cells_file_for_crosscheck
+TROPOMI,CH4,n_pass>=5,1131,982,76,7.739307535641547,111,162,7.0,10,393,589,40.020366598778004,906,92.26069246435846,795,80.95723014256619,16,16,990
+OCO-2,CO2,n_pass>=5,366,258,158,61.240310077519375,77,23,1.0,5,0,258,0.0,100,38.759689922480625,23,8.914728682170542,7,13,258
+OCO-3,CO2,n_pass>=5,225,158,80,50.63291139240506,50,23,1.0,5,5,153,3.1645569620253164,78,49.36708860759494,28,17.72151898734177,10,16,158

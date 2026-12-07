@@ -1,0 +1,680 @@
+﻿WP0 ANSWERS (plain English). Nothing under data/ was changed. Supporting printouts follow below.
+Scripts: revision/scripts/wp0_inventory.py, revision/scripts/wp0_bcd.py
+
+----------------------------------------------------------------------------------------------
+A. INVENTORY  (full listing: revision/results/WP0_inventory.txt, reproduced below)
+----------------------------------------------------------------------------------------------
+Processed sounding tables (data/processed/*_ghana.parquet, one per product-gas, rows as in Table 1):
+  TROPOMI CH4 1,636,047 | OCO-2 CO2 130,987 | OCO-3 CO2 84,059 | GOSAT-2 CO2 699 | GOSAT-2 CH4 699
+  | GOSAT CO2 123 | GOSAT CH4 103
+Per-orbit TROPOMI scenes: data/processed/tropomi_scenes/orbit_*.parquet, 3,490 files (2,897 non-empty),
+  5,324,943 rows in total, padded box 3.5-12.5N, 4.5W-2.5E, every pixel with its qa_value.
+Covariates: era5_monthly_ghana (1,564 rows), ndvi_monthly_ghana (1,580), sounding_cells_region_month (3,355),
+  tropomi_ch4_anomalies (2,910,892 pixels), 6 small CSVs, 1 npz of oversampled grids.
+Left out as raw inputs, not processed tables: the .nc / .nc4 / .h5 / .hdf / .tar / .grib files.
+
+!! WINDOW FLAG. The manuscript window is Jan 2019 - Aug 2026, but the TROPOMI table runs to 2026-09-16.
+   1,282 TROPOMI rows (80 of them QC-passed) fall after 31 Aug 2026. Table 1's 1,636,047 / 863,385
+   include them. Restricted to the window: 1,634,765 retrieved / 863,305 retained.
+   tropomi_ch4_anomalies.parquet also reaches 2026-09-14 (1,373 pixels after Aug, none inside Ghana).
+   All other products end before Sept 2026 (OCO-2 2026-03-31, OCO-3 2026-06-27, GOSAT 2026-03-26,
+   GOSAT-2 2026-05-13). I did not change anything; tell me whether Table 1 should be cut to Aug 2026.
+
+----------------------------------------------------------------------------------------------
+B. THE FIGURE WITH "802k -> 61k"
+----------------------------------------------------------------------------------------------
+Numbering: in this repository that figure is Figure 3 (figures/fig3_seasonal_retention.png, panel b), not
+Figure 4. The repo's Figure 4 is the regional-variation plot (fig4_regional_variation.png). The
+PNG on disk shows the "802k -> 61k usable" labels, so it matches the current script.
+Script: scripts/experiment2_seasonal_retention.py, function plot_fig3() (row labels built with _k()).
+Data: data/processed/<product>_<gas>_ghana.parquet (columns time, quality_pass).
+Filter: quality_pass == True, split by calendar month of `time`: Harmattan = Nov-Mar, Wet = Apr-Oct,
+        all years pooled.
+
+UNIT: the two numbers are QC-PASSED SOUNDINGS in each season: "Harmattan-season passed -> wet-season passed".
+They are NOT retrieved -> retained, NOT overpass days, NOT region-month cells. (Overpass days are used only for the
+bootstrap CIs.) They are a seasonal split of the Table 1 "retained" column, so they add up to it exactly:
+
+ product        Harmattan passed + Wet passed = Table 1 retained | label on figure | retrieved H -> W
+ TROPOMI CH4    802,166 + 61,219 = 863,385                       | 802k -> 61k     | 1,317,093 -> 318,954
+ OCO-2 CO2       23,231 +  3,047 =  26,278                       | 23k -> 3.0k     |   107,439 ->  23,548
+ OCO-3 CO2       15,496 +  3,061 =  18,557                       | 15k -> 3.1k     |    61,217 ->  22,842
+ GOSAT-2 CO2=CH4    226 +     56 =     282                       | 226 -> 56       |       532 ->     167
+ GOSAT CO2          119 +      4 =     123                       | 119 -> 4        |       119 ->       4
+ (GOSAT CH4: 101 + 2 = 103.)
+Counted directly the way Table 1 does (rows after Ghana clip; retained = quality_pass): TROPOMI 1,636,047 retrieved /
+863,385 retained, which matches Table 1. The caption/figure should say "QC-passed soundings, Harmattan -> wet", because
+"802k -> 61k" is easily read as retrieved -> retained.
+
+----------------------------------------------------------------------------------------------
+C. TROPOMI HOTSPOT DOMAIN (scripts/experiment7_ch4_hotspots.py, extract_tropomi_scenes.py)
+----------------------------------------------------------------------------------------------
+Oversampling grid box: lon -3.4 to 1.4 E, lat 4.6 to 11.3 N (0.02 deg, 240 x 335 cells).
+Ghana (GADM-0) bounding box: lon -3.262 to 1.200, lat 4.739 to 11.175. The box extends beyond Ghana by
+0.14 W, 0.20 E, 0.14 S and 0.13 N degrees. It is a rectangle, not a Ghana mask.
+BUT the pixels that go into the anomaly step are NOT limited to that box. They come from scene files extracted on a
+PADDED box, 3.5-12.5 N, 4.5 W-2.5 E, and the 5x5 background bins are computed on all of them (the data span exactly
+3.50-12.50 N, -4.50-2.50 E). The Ghana polygon is used only for the FDR correction and for selecting hotspot clusters.
+So the 2.91 million pixels cover Ghana, Cote d'Ivoire, Togo, Burkina Faso, part of Benin and the Gulf of Guinea.
+Ocean: yes, by construction, but few pixels, because qa > 0.5 sea retrievals are rare. Using the MODIS water mask
+(sea = no MODIS land NDVI), about 7.9k pixels are open sea inside the oversampling box and 6.9k lie south of it
+(lat < 4.6). That is roughly 0.5% of all pixels, and it is a proxy. Lake Volta etc. adds 7.6k pixels inside Ghana.
+Pixels used in total: 2,910,892 (QA > 0.5, finite XCH4, background available), in 1,174 scenes (orbits).
+Per scene: min 82, 25th pct 520, median 1,469, mean 2,479, 75th pct 3,700, max 12,041.
+Of these 2.91M pixels, 845,362 have their centre inside Ghana and 2,065,530 are outside Ghana. 1,420,421 have their
+centre inside the oversampling box (the footprint-based count that actually reaches the 0.02 deg grid cannot be
+reproduced from this file because it does not hold the pixel corners; it is a little above 1.42M).
+
+RECONCILIATION with Table 1's 863,385:
+  863,385  Table 1 retained, Ghana polygon, all processing streams
+  863,208  same filter on the per-orbit scene files (one stream kept per orbit)           (-177; scene files keep one stream per orbit, per extract script)
+  845,362  of those that survive the anomaly step (scene >= 200 pixels, >= 8 background bins, finite albedo/AOT/altitude)
+                                                                                          (-17,846)
+ 2,065,530 further pixels outside Ghana but inside the padded box
+ -----------
+ 2,910,892 total.
+(The reasons for the -17,846 come from reading the code; I did not itemise them pixel by pixel.)
+So the two numbers are different populations: 863,385 is Ghana-only, 2.91M is the padded regional box.
+
+----------------------------------------------------------------------------------------------
+D. GOSAT-2
+----------------------------------------------------------------------------------------------
+Yes. The 699 CO2 rows and the 699 CH4 rows are the same 699 unique soundings (matched on source file, time, lat, lon;
+no duplicate keys; none appear in only one gas). Every one of them has both an XCO2 and an XCH4 value.
+Retained: 282 in each gas, and it is the same 282 soundings (CO2 and CH4 flags both 0; 0 soundings pass one gas only).
+Counted once, GOSAT-2 has 699 unique soundings retrieved and 282 retained. In Table 1 they are counted twice
+(once under CO2, once under CH4), so the grand total (1,852,717 / 909,010) double-counts them; counting each sounding
+once gives 1,852,018 retrieved and 908,728 retained. (The CO2 and CH4 subtotals are unaffected.)
+One discrepancy to fix: experiments.md says CH4's raw flag takes values {0,1,2}. In the saved parquet it takes only
+{0,1}, the same as CO2 (282 flag-0 for both, 417 flag-1 for both). The text and data disagree.
+
+----------------------------------------------------------------------------------------------
+SUPPORTING PRINTOUTS
+----------------------------------------------------------------------------------------------
+
+##### A. INVENTORY #####
+WP0-A inventory of processed tables under data/ (read-only)
+Excluded as RAW inputs (not processed tables): data/S5P_CH4_HiR/*.nc (+_superseded), data/OCO2_CO2, OCO3_CO2 *.nc4, data/GOSAT_CH4, GOSAT_CO2 *.tar, data/GOSAT2_SWFP *.h5, data/MODIS_NDVI *.hdf, data/era5 *.grib, data/gadm41_GHA_shp
+====================================================================================================
+
+FILE data\processed\GOSAT-2_CH4_ghana.parquet
+  rows: 699
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              double
+    uncertainty        double
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-16 13:16:09.240528  max=2026-05-13 12:58:23.336474  nulls=0
+
+FILE data\processed\GOSAT-2_CO2_ghana.parquet
+  rows: 699
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              double
+    uncertainty        double
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-16 13:16:09.240528  max=2026-05-13 12:58:23.336474  nulls=0
+
+FILE data\processed\GOSAT_CH4_ghana.parquet
+  rows: 103
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-04 13:30:04.196000  max=2026-03-26 12:49:48.349000  nulls=0
+
+FILE data\processed\GOSAT_CO2_ghana.parquet
+  rows: 123
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    value_unit         large_string
+    product            large_string
+    gas                large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-03-04 13:30:04.196000  max=2026-03-26 12:49:48.349000  nulls=0
+
+FILE data\processed\OCO-2_CO2_ghana.parquet
+  rows: 130,987
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[ns]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    operation_mode     int8
+    product            large_string
+    gas                large_string
+    value_unit         large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-01-14 13:32:24.921000242  max=2026-03-31 13:26:15.002025126  nulls=0
+
+FILE data\processed\OCO-3_CO2_ghana.parquet
+  rows: 84,059
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[ns]
+    value              float
+    uncertainty        float
+    quality_raw        int8
+    operation_mode     int8
+    product            large_string
+    gas                large_string
+    value_unit         large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-08-08 10:07:57.741993904  max=2026-06-27 09:53:02.977022171  nulls=0
+
+FILE data\processed\TROPOMI_CH4_ghana.parquet
+  rows: 1,636,047
+  columns/dtypes:
+    lat                float
+    lon                float
+    time               timestamp[us]
+    value              float
+    uncertainty        float
+    quality_raw        double
+    product            large_string
+    gas                large_string
+    value_unit         large_string
+    quality_pass       bool
+    source_file        large_string
+  [date col] time: min=2019-01-01 12:45:53.666000  max=2026-09-16 13:17:14.841000  nulls=0
+
+FILE data\processed\covariates\cross_instrument_metrics.csv
+  rows: 7
+  columns/dtypes:
+    gas                          str
+    product                      str
+    soundings                    int64
+    days                         int64
+    median_gap                   float64
+    p90_gap                      float64
+    max_gap                      int64
+    months_covered_pct           float64
+    wet_day_pct                  float64
+    regions_reached              int64
+    median_uncertainty           float64
+    growth                       float64
+    growth_lo                    float64
+    growth_hi                    float64
+    resid_sd                     float64
+    dlm_growth                   float64
+    dlm_se                       float64
+    dlm_lo                       float64
+    dlm_hi                       float64
+    vs_ref_n_days                float64
+    vs_ref_mean                  float64
+    vs_ref_ci_lo                 float64
+    vs_ref_ci_hi                 float64
+    vs_ref_sd                    float64
+    vs_ref_drift                 float64
+    vs_ref_drift_lo              float64
+    vs_ref_drift_hi              float64
+  [date-like col] days: min=53  max=1459
+  [date-like col] months_covered_pct: min=23.33333333333333  max=98.88888888888889
+  [date-like col] wet_day_pct: min=3.076923076923077  max=48.06629834254144
+  [date-like col] vs_ref_n_days: min=34.0  max=83.0
+
+FILE data\processed\covariates\cross_instrument_pairs.csv
+  rows: 9
+  columns/dtypes:
+    gas                          str
+    target                       str
+    other                        str
+    n_days                       int64
+    mean                         float64
+    ci_lo                        float64
+    ci_hi                        float64
+    sd                           float64
+    drift                        float64
+    drift_lo                     float64
+    drift_hi                     float64
+  [date-like col] n_days: min=12  max=83
+
+FILE data\processed\covariates\cross_instrument_sensitivity.csv
+  rows: 27
+  columns/dtypes:
+    gas                          str
+    product                      str
+    reference                    str
+    dt_days                      int64
+    radius_km                    int64
+    n_days                       int64
+    mean                         float64
+    ci_lo                        float64
+    ci_hi                        float64
+    sd                           float64
+  [date-like col] dt_days: min=0  max=7
+  [date-like col] n_days: min=8  max=128
+
+FILE data\processed\covariates\era5_monthly_ghana.parquet
+  rows: 1,564
+  columns/dtypes:
+    level              large_string
+    region             large_string
+    year               int64
+    month              int64
+    u10_ms             double
+    v10_ms             double
+    wind_speed_of_mean_ms double
+    wind_dir_from_deg  double
+    tcc_frac           double
+    tcwv_kgm2          double
+  [date col] year: min=2019  max=2026  nulls=0
+  [date col] month: min=1  max=12  nulls=0
+
+FILE data\processed\covariates\ndvi_monthly_ghana.parquet
+  rows: 1,580
+  columns/dtypes:
+    level              large_string
+    region             large_string
+    year               int64
+    month              int64
+    ndvi_mean          double
+    evi_mean           double
+    n_pixels           int64
+    region_pixels      int64
+    frac_good          double
+    clear_frac         double
+    complete           bool
+  [date col] year: min=2019  max=2026  nulls=0
+  [date col] month: min=1  max=12  nulls=0
+
+FILE data\processed\covariates\oco3_sam_accra.csv
+  rows: 6
+  columns/dtypes:
+    scene                        str
+    time                         str
+    n_pass                       int64
+    n_upwind                     int64
+    n_downwind                   int64
+    u10_ms                       float64
+    wind_from_deg                float64
+    bg_ppm                       float64
+    contrast_ppm                 float64
+    p_contrast                   float64
+    Q_Mt_yr                      float64
+    Q_sd_Mt_yr                   float64
+    Q_u10                        float64
+    Q_u100                       float64
+    Q_upl                        float64
+  [date-like col] time: min=2024-10-18 14:11:10.573000669  max=2025-11-24 11:33:17.231023073
+
+FILE data\processed\covariates\oco_xco2_anomaly_grid.csv
+  rows: 175
+  columns/dtypes:
+    i                            int64
+    j                            int64
+    mean                         float64
+    std                          float64
+    count                        int64
+    t                            float64
+    p                            float64
+    q                            float64
+    lon                          float64
+    lat                          float64
+  (no date/time column)
+
+FILE data\processed\covariates\sounding_cells_region_month.parquet
+  rows: 3,355
+  columns/dtypes:
+    region             large_string
+    year               int32
+    month              int32
+    n_total            int64
+    n_pass             int64
+    value_mean         double
+    product            large_string
+    gas                large_string
+  [date col] year: min=2019  max=2026  nulls=0
+  [date col] month: min=1  max=12  nulls=0
+
+FILE data\processed\covariates\tropomi_ch4_anomalies.parquet
+  rows: 2,910,892
+  columns/dtypes:
+    orbit              int64
+    time               timestamp[us]
+    lat                float
+    lon                float
+    dx                 double
+    dx_c               double
+    dalb               double
+    daot               double
+  [date col] time: min=2019-01-01 12:45:52.586000  max=2026-09-14 13:55:20.499000  nulls=0
+
+FILE data\processed\covariates\tropomi_ch4_hotspots.csv
+  rows: 12
+  columns/dtypes:
+    cluster                      int64
+    lat                          float64
+    lon                          float64
+    cells                        int64
+    area_km2                     float64
+    mean_enh_corr_ppb            float64
+    peak_enh_corr_ppb            float64
+    mean_enh_raw_ppb             float64
+    max_t                        float64
+    median_scenes                int64
+    frac_water                   float64
+    frac_near_water              float64
+    mean_dalb                    float64
+    mean_daot                    float64
+    nearest_place                str
+    dist_km                      float64
+    flag_water                   bool
+    flag_albedo                  bool
+    flag_aerosol                 bool
+    artefact_flag                str
+  (no date/time column)
+
+FILE data\processed\covariates\tropomi_ch4_oversampled.npz  (gridded arrays, not a table)
+    lon0         shape=() dtype=float64
+    lat0         shape=() dtype=float64
+    res          shape=() dtype=float64
+    water        shape=(335, 240) dtype=float64
+    inside       shape=(335, 240) dtype=bool
+    mean_raw     shape=(335, 240) dtype=float64
+    mean_c       shape=(335, 240) dtype=float64
+    t            shape=(335, 240) dtype=float64
+    p            shape=(335, 240) dtype=float64
+    mean_c_dry   shape=(335, 240) dtype=float64
+    dalb         shape=(335, 240) dtype=float64
+    daot         shape=(335, 240) dtype=float64
+    N            shape=(335, 240) dtype=float64
+    N_dry        shape=(335, 240) dtype=float64
+    q            shape=(335, 240) dtype=float64
+
+FILE GROUP data/processed/tropomi_scenes/orbit_*.parquet  (3490 files, one per orbit)
+  total rows: 5,324,943   non-empty files: 2897   distinct schemas: 2
+  schema shared by 2897 files:
+    scanline           int64
+    ground_pixel       int64
+    lat                float
+    lon                float
+    xch4               double
+    xch4_precision     double
+    qa                 double
+    albedo_swir        double
+    aot_swir           double
+    chi2_swir          double
+    surface_altitude   double
+    cloud_frac_swir    double
+    sza                double
+    lat_c0             float
+    lat_c1             float
+    lat_c2             float
+    lat_c3             float
+    lon_c0             float
+    lon_c1             float
+    lon_c2             float
+    lon_c3             float
+    time               timestamp[us]
+    granule            large_string
+    orbit              int64
+  schema shared by 593 files:
+    orbit              int64
+  [date col] time: min=2019-01-01 12:45:51.506000  max=2026-09-16 13:18:06.920000
+
+Wrote revision\results\WP0_inventory.txt
+
+##### B/C/D. PRINTOUT #####
+====================================================================================================
+INPUTS FOR B and D
+====================================================================================================
+INPUT data\processed\TROPOMI_CH4_ghana.parquet  rows=1,636,047
+    lat               float             
+    lon               float             
+    time              timestamp[us]     
+    value             float                (not used)
+    uncertainty       float                (not used)
+    quality_raw       double            
+    product           large_string      
+    gas               large_string      
+    value_unit        large_string         (not used)
+    quality_pass      bool              
+    source_file       large_string      
+INPUT data\processed\OCO-2_CO2_ghana.parquet  rows=130,987
+    lat               float             
+    lon               float             
+    time              timestamp[ns]     
+    value             float                (not used)
+    uncertainty       float                (not used)
+    quality_raw       int8              
+    operation_mode    int8                 (not used)
+    product           large_string      
+    gas               large_string      
+    value_unit        large_string         (not used)
+    quality_pass      bool              
+    source_file       large_string      
+INPUT data\processed\OCO-3_CO2_ghana.parquet  rows=84,059
+    lat               float             
+    lon               float             
+    time              timestamp[ns]     
+    value             float                (not used)
+    uncertainty       float                (not used)
+    quality_raw       int8              
+    operation_mode    int8                 (not used)
+    product           large_string      
+    gas               large_string      
+    value_unit        large_string         (not used)
+    quality_pass      bool              
+    source_file       large_string      
+INPUT data\processed\GOSAT-2_CO2_ghana.parquet  rows=699
+    lat               float             
+    lon               float             
+    time              timestamp[us]     
+    value             double               (not used)
+    uncertainty       double               (not used)
+    quality_raw       int8              
+    value_unit        large_string         (not used)
+    product           large_string      
+    gas               large_string      
+    quality_pass      bool              
+    source_file       large_string      
+INPUT data\processed\GOSAT-2_CH4_ghana.parquet  rows=699
+    lat               float             
+    lon               float             
+    time              timestamp[us]     
+    value             double               (not used)
+    uncertainty       double               (not used)
+    quality_raw       int8              
+    value_unit        large_string         (not used)
+    product           large_string      
+    gas               large_string      
+    quality_pass      bool              
+    source_file       large_string      
+INPUT data\processed\GOSAT_CO2_ghana.parquet  rows=123
+    lat               float             
+    lon               float             
+    time              timestamp[us]     
+    value             float                (not used)
+    uncertainty       float                (not used)
+    quality_raw       int8              
+    value_unit        large_string         (not used)
+    product           large_string      
+    gas               large_string      
+    quality_pass      bool              
+    source_file       large_string      
+INPUT data\processed\GOSAT_CH4_ghana.parquet  rows=103
+    lat               float             
+    lon               float             
+    time              timestamp[us]     
+    value             float                (not used)
+    uncertainty       float                (not used)
+    quality_raw       int8              
+    value_unit        large_string         (not used)
+    product           large_string      
+    gas               large_string      
+    quality_pass      bool              
+    source_file       large_string      
+
+====================================================================================================
+B. Counts per product-gas
+====================================================================================================
+product gas  retrieved_all  retained_all  retrieved_window  retained_window  rows_after_Aug2026  retained_after_Aug2026
+TROPOMI CH4        1636047        863385           1634765           863305                1282                      80
+  OCO-2 CO2         130987         26278            130987            26278                   0                       0
+  OCO-3 CO2          84059         18557             84059            18557                   0                       0
+GOSAT-2 CO2            699           282               699              282                   0                       0
+GOSAT-2 CH4            699           282               699              282                   0                       0
+  GOSAT CO2            123           123               123              123                   0                       0
+  GOSAT CH4            103           103               103              103                   0                       0
+
+Seasonal split (months Nov-Mar = Harmattan, Apr-Oct = Wet; all years pooled; Fig script's season_of):
+product gas  retrieved_Harmattan  retrieved_Wet  retained_Harmattan  retained_Wet fig_label_retained_H_to_W fig_label_retrieved_H_to_W
+TROPOMI CH4              1317093         318954              802166         61219               802k -> 61k              1317k -> 319k
+  OCO-2 CO2               107439          23548               23231          3047               23k -> 3.0k                107k -> 24k
+  OCO-3 CO2                61217          22842               15496          3061               15k -> 3.1k                 61k -> 23k
+GOSAT-2 CO2                  532            167                 226            56                 226 -> 56                 532 -> 167
+GOSAT-2 CH4                  532            167                 226            56                 226 -> 56                 532 -> 167
+  GOSAT CO2                  119              4                 119             4                  119 -> 4                   119 -> 4
+  GOSAT CH4                  101              2                 101             2                  101 -> 2                   101 -> 2
+
+Check: TROPOMI retained Harmattan + Wet = 863,385 (Table 1 retained: 863,385)
+
+====================================================================================================
+D. GOSAT-2 unique soundings
+====================================================================================================
+  rows_CO2                                             699
+  rows_CH4                                             699
+  unique_keys_CO2                                      699
+  unique_keys_CH4                                      699
+  duplicate_keys_CO2                                   0
+  duplicate_keys_CH4                                   0
+  soundings_in_both_gases                              699
+  only_CO2                                             0
+  only_CH4                                             0
+  unique_soundings_counted_once                        699
+  retained_CO2                                         282
+  retained_CH4                                         282
+  retained_both_gases_pass                             282
+  retained_either_gas_pass                             282
+  pass_sets_identical                                  True
+  n_CO2_pass_CH4_fail                                  0
+  n_CH4_pass_CO2_fail                                  0
+  unique_soundings_retained_counted_once(=either)      282
+
+  quality_raw cross-tab (CO2 rows = CO2 flag, columns = CH4 flag) on the common soundings:
+CH4_flag    0    1
+CO2_flag          
+0         282    0
+1           0  417
+
+  GOSAT-2 time range: 2019-03-16 13:16:09.240528 .. 2026-05-13 12:58:23.336474  (inside Jan 2019-Aug 2026 window: True)
+
+====================================================================================================
+C. TROPOMI hotspot domain
+====================================================================================================
+Oversampling box (experiment7 LON0,LON1,LAT0,LAT1): lon -3.4..1.4, lat 4.6..11.3  (0.02 deg grid, 240 x 335 cells)
+Scene extraction box (extract_tropomi_scenes BOX): lat 3.5..12.5, lon -4.5..2.5
+Ghana GADM-0 bounding box: lon -3.262..1.200, lat 4.739..11.175
+Box extends beyond Ghana bbox by: W 0.14, E 0.20, S 0.14, N 0.13 deg
+INPUT data\processed\covariates\tropomi_ch4_anomalies.parquet  rows=2,910,892
+    orbit             int64             
+    time              timestamp[us]     
+    lat               float             
+    lon               float             
+    dx                double            
+    dx_c              double            
+    dalb              double            
+    daot              double            
+INPUT data\processed\covariates\tropomi_ch4_oversampled.npz: water (335, 240) float64, inside (335, 240) bool
+
+  pixels_total_entering_oversampling                         2,910,892
+  scenes_(orbits)                                            1,174
+  pixels_per_scene_min                                       82
+  pixels_per_scene_p25                                       519.50
+  pixels_per_scene_median                                    1,468.50
+  pixels_per_scene_mean                                      2,479.47
+  pixels_per_scene_p75                                       3,700.00
+  pixels_per_scene_max                                       12,041
+  pixel_lat_min                                              3.50
+  pixel_lat_max                                              12.50
+  pixel_lon_min                                              -4.50
+  pixel_lon_max                                              2.50
+  pixels_centre_in_oversampling_box                          1,420,421
+  pixels_centre_outside_oversampling_box                     1,490,471
+  pixels_centre_inside_Ghana_polygon                         845,362
+  pixels_centre_outside_Ghana_polygon                        2,065,530
+  pixels_in_box_flagged_water_(MODIS_NDVI<0:sea_or_lake)     7,959
+  pixels_in_box_outside_Ghana_and_water_(sea_proxy)          351
+  pixels_inside_Ghana_polygon_but_water_(Lake_Volta_etc)     7,608
+  pixels_in_box_water_mask_NaN_(open_sea_or_no_MODIS_land)   8,025
+  pixels_in_box_water_NaN_and_outside_Ghana                  7,903
+  pixels_in_box_outside_Ghana_land_(neighbouring_countries)  566,804
+  pixels_south_of_box_lat<4.6_(open_sea)                     6,928
+  pixels_west_of_box_lon<-3.4                                475,471
+  pixels_east_of_box_lon>=1.4                                488,401
+  pixels_north_of_box_lat>=11.3                              775,432
+  pixels_after_Aug2026                                       1,373
+  pixels_inside_Ghana_polygon_and_in_window                  845,362
+  duplicate_pixel_rows_(orbit,time,lat,lon)                  0
+
+Reconciliation inputs: per-orbit scene files (columns used: lat, lon, xch4, qa, time, orbit)
+INPUT data\processed\tropomi_scenes\orbit_06315.parquet  rows=1,421
+    scanline          int64                (not used)
+    ground_pixel      int64                (not used)
+    lat               float             
+    lon               float             
+    xch4              double            
+    xch4_precision    double               (not used)
+    qa                double            
+    albedo_swir       double               (not used)
+    aot_swir          double               (not used)
+    chi2_swir         double               (not used)
+    surface_altitude  double               (not used)
+    cloud_frac_swir   double               (not used)
+    sza               double               (not used)
+    lat_c0            float                (not used)
+    lat_c1            float                (not used)
+    lat_c2            float                (not used)
+    lat_c3            float                (not used)
+    lon_c0            float                (not used)
+    lon_c1            float                (not used)
+    lon_c2            float                (not used)
+    lon_c3            float                (not used)
+    time              timestamp[us]     
+    granule           large_string         (not used)
+    orbit             int64             
+  scene files: 3490, rows total 5,324,943 (padded box, ocean + neighbouring countries included)
+
+  scene_rows_all_padded_box                                  5,324,943
+  scene_rows_qa_gt_0.5_padded_box                            3,002,220
+  scene_rows_inside_Ghana_polygon                            1,634,379
+  scene_rows_inside_Ghana_and_qa_gt_0.5                      863,208
+  scene_rows_inside_Ghana_qa_gt_0.5_in_window                863,167
+  Table1_TROPOMI_retrieved                                   1,636,047
+  Table1_TROPOMI_retained                                    863,385
+  hotspot_pixels_total                                       2,910,892
+  hotspot_pixels_inside_Ghana_polygon                        845,362
