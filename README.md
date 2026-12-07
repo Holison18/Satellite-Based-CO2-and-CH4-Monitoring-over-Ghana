@@ -2,7 +2,22 @@
 
 Processing, quality-filtering, analysis, and figure-generation pipeline for multi-sensor satellite observations of atmospheric XCO₂ and XCH₄ over Ghana (2019–2026) from **Sentinel-5P TROPOMI**, **OCO-2**, **OCO-3**, **GOSAT**, and **GOSAT-2**, together with **ERA5** meteorology and **MODIS** vegetation covariates.
 
-> **Dataset versions:** Exact product names, builds, and processor versions for every dataset used in the study are specified in **Supplementary Material Table S1** (see also [section2.md](section2.md) and the full per-granule TROPOMI stream/version manifest in [revision/results/WP1_manifest.csv](revision/results/WP1_manifest.csv)).
+> **Dataset versions:** Exact product names, builds, and processor versions for every dataset used in the study are summarized in the table below (matching **Supplementary Material Table S1**; see also the full per-granule TROPOMI stream/version manifest in [revision/results/WP1_manifest.csv](revision/results/WP1_manifest.csv)).
+
+---
+
+## Dataset Versions
+
+Satellite and ancillary datasets used in this study:
+
+| Product / sensor | Data record & version | Native spatial resolution | Temporal sampling | Period used | Access portal |
+|---|---|---|---|---|---|
+| Sentinel-5P TROPOMI | L2__CH4___; RPRO/OFFL/NRTI streams; processor v02.02.00–v02.09.01 (non-uniform — see `WP1_manifest.csv`) | 7 × 7 km² (nadir) through 5 Aug 2019; 5.5 × 7 km² from 6 Aug 2019 | Daily; ~13:30 LT | Jan 2019 – Sep 2026 | dataspace.copernicus.eu |
+| OCO-2 | OCO2_L2_Lite_FP; build B11210Ar (Dec 2018–Mar 2024) → B11211Ar (Apr 2024–Mar 2026) | 1.29 × 2.25 km² | 16-day repeat; ~13:36 LT | Jan 2019 – Mar 2026 | disc.gsfc.nasa.gov |
+| OCO-3 (ISS) | OCO3_L2_Lite_FP; build B11072Ar (Aug 2019–Apr 2025) → B11077Ar (Feb 2025–Apr 2026) → B11080Ar (May–Jun 2026) | ~1.6 × 2.2 km² | Precessing ISS orbit; variable LT | Aug 2019 – Jun 2026 | disc.gsfc.nasa.gov |
+| GOSAT TANSO-FTS | NIES SWIR L2 XCO₂/XCH₄; V03.05 (uniform across record) | 10.5 km (diameter) | 3-day repeat; ~13:00 LT | Feb 2019 – Jun 2026 | data2.gosat.nies.go.jp |
+| GOSAT-2 TANSO-FTS-2 | NIES SWFP L2 XCO₂/XCH₄; product V02.30, algorithm V01.00 (uniform); internal input-data tag advanced 0023→0028 across four release batches | 9.7 km (diameter) | 6-day repeat cycle (pointing-driven ~3-day revisit); LTDN ~13:00 ± 0.15 h | Mar 2019 – Jun 2026 | data2.gosat.nies.go.jp |
+| GADM v4.1 | gadm41_GHA, level 0 used for clipping (levels 1–2 available) | Vector polygon (level 0: 35,250 vertices, 17 rings) | Static | — | gadm.org/download_country.html |
 
 ---
 
@@ -18,7 +33,7 @@ To stay well within GitHub repository size limits (~93 MB total; largest single 
   - `era5_monthly_ghana.parquet`, `ndvi_monthly_ghana.parquet`, `sounding_cells_region_month.parquet`
 - **SAM reconciliation & revision analyses:** `sam_reconciliation/`, `revision/` (including `WP1_manifest.csv`, `WP1_history_table.csv`, WP0–WP8 scripts/results, and `revision_2026-12-07/`).
 - **Final experiment figures:** `figures/` and `revision/results/figures/`.
-- **Documentation & notes:** `experiments.md`, `section2.md`, `ghana_boundary.geojson`.
+- **Documentation & boundaries:** `ghana_boundary.geojson`, `README.md`.
 
 **Excluded via `.gitignore` (pull separately to rerun raw ingestion or pixel-level hotspot scripts):**
 - Raw archives under `data/`: `S5P_CH4_HiR/` (~244 GB), `OCO2_CO2/` (~153 GB), `OCO3_CO2/` (~119 GB), `MODIS_NDVI/` (~11 GB), `GOSAT2_SWFP/` (~6.4 GB), `GOSAT_CO2/` (~1.4 GB), `GOSAT_CH4/` (~1.3 GB), `era5/` (~46 MB), and `gadm41_GHA_shp/` (~14 MB).
