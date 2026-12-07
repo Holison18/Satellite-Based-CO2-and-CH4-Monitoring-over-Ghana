@@ -2,22 +2,7 @@
 
 Processing, quality-filtering, analysis, and figure-generation pipeline for multi-sensor satellite observations of atmospheric XCO₂ and XCH₄ over Ghana (2019–2026) from **Sentinel-5P TROPOMI**, **OCO-2**, **OCO-3**, **GOSAT**, and **GOSAT-2**, together with **ERA5** meteorology and **MODIS** vegetation covariates.
 
-> **Dataset versions:** Exact product names, builds, and processor versions for every dataset used in the study are summarized in the table below (matching **Supplementary Material Table S1**; see also the full per-granule TROPOMI stream/version manifest in [revision/results/WP1_manifest.csv](revision/results/WP1_manifest.csv)).
-
----
-
-## Dataset Versions
-
-Satellite and ancillary datasets used in this study:
-
-| Product / sensor | Data record & version | Native spatial resolution | Temporal sampling | Period used | Access portal |
-|---|---|---|---|---|---|
-| Sentinel-5P TROPOMI | L2__CH4___; RPRO/OFFL/NRTI streams; processor v02.02.00–v02.09.01 (non-uniform — see `WP1_manifest.csv`) | 7 × 7 km² (nadir) through 5 Aug 2019; 5.5 × 7 km² from 6 Aug 2019 | Daily; ~13:30 LT | Jan 2019 – Sep 2026 | dataspace.copernicus.eu |
-| OCO-2 | OCO2_L2_Lite_FP; build B11210Ar (Dec 2018–Mar 2024) → B11211Ar (Apr 2024–Mar 2026) | 1.29 × 2.25 km² | 16-day repeat; ~13:36 LT | Jan 2019 – Mar 2026 | disc.gsfc.nasa.gov |
-| OCO-3 (ISS) | OCO3_L2_Lite_FP; build B11072Ar (Aug 2019–Apr 2025) → B11077Ar (Feb 2025–Apr 2026) → B11080Ar (May–Jun 2026) | ~1.6 × 2.2 km² | Precessing ISS orbit; variable LT | Aug 2019 – Jun 2026 | disc.gsfc.nasa.gov |
-| GOSAT TANSO-FTS | NIES SWIR L2 XCO₂/XCH₄; V03.05 (uniform across record) | 10.5 km (diameter) | 3-day repeat; ~13:00 LT | Feb 2019 – Jun 2026 | data2.gosat.nies.go.jp |
-| GOSAT-2 TANSO-FTS-2 | NIES SWFP L2 XCO₂/XCH₄; product V02.30, algorithm V01.00 (uniform); internal input-data tag advanced 0023→0028 across four release batches | 9.7 km (diameter) | 6-day repeat cycle (pointing-driven ~3-day revisit); LTDN ~13:00 ± 0.15 h | Mar 2019 – Jun 2026 | data2.gosat.nies.go.jp |
-| GADM v4.1 | gadm41_GHA, level 0 used for clipping (levels 1–2 available) | Vector polygon (level 0: 35,250 vertices, 17 rings) | Static | — | gadm.org/download_country.html |
+> **Dataset versions:** Exact product names, builds, processor versions, and download instructions for every dataset used in the study are summarized in [Datasets, Versions & Download Instructions](#datasets-versions--download-instructions) below (matching **Supplementary Material Table S1**; see also the full per-granule TROPOMI stream/version manifest in [revision/results/WP1_manifest.csv](revision/results/WP1_manifest.csv)).
 
 ---
 
@@ -67,7 +52,7 @@ cp .env.example .env
 
 If you only need to rerun analyses that operate on the Ghana-clipped Parquet tables or covariate summaries (e.g., Experiments 2–6, 8A, 9, and most revision checks), the files already included under `data/processed/` are sufficient — you only need to download **GADM v4.1** for scripts that use Ghana's 16 admin-1 region polygons.
 
-To rebuild everything from raw Level-2 files, place the downloaded archives in the folder layout below (exact versions and builds are listed in **Supplementary Material Table S1**):
+To rebuild everything from raw Level-2 files, place the downloaded archives in the folder layout below:
 
 ```text
 data/
@@ -83,17 +68,18 @@ data/
 └── gadm41_GHA_shp/     # GADM v4.1 Ghana shapefiles (gadm41_GHA_0..2.shp)
 ```
 
-### Download Portals & Helper Scripts
+### Datasets, Versions & Download Instructions
 
-| Dataset | Portal | How to pull |
-|---|---|---|
-| **Sentinel-5P TROPOMI CH₄** | [Copernicus Data Space Ecosystem (CDSE)](https://dataspace.copernicus.eu) | Set `CDSE_USER` / `CDSE_PASSWORD` in `.env` and run `python scripts/sync_s5p.py --apply` (dry-run by default without `--apply`). |
-| **OCO-2 & OCO-3 L2 Lite FP** | [NASA GES DISC](https://disc.gsfc.nasa.gov) | Download `OCO2_L2_Lite_FP` and `OCO3_L2_Lite_FP` granules for the Table S1 builds/dates using NASA Earthdata Login into `data/OCO2_CO2/` and `data/OCO3_CO2/`. |
-| **GOSAT TANSO-FTS** | [NIES GOSAT Data Archive Service (GDAS)](https://data2.gosat.nies.go.jp) | Download NIES SWIR L2 XCO₂ and XCH₄ monthly archives (version per Table S1) into `data/GOSAT_CO2/` and `data/GOSAT_CH4/`. |
-| **GOSAT-2 TANSO-FTS-2** | [NIES GOSAT-2 Product Archive Service](https://data2.gosat.nies.go.jp) | Set `GOSAT2_USER` / `GOSAT2_PASSWORD` in `.env` and run `python scripts/download_gosat2.py` (downloads `SWFP` L2 `.h5` files into `data/GOSAT2_SWFP/`). |
-| **MODIS MOD13A2** | [NASA Earthdata / LP DAAC](https://search.earthdata.nasa.gov) | Download MOD13A2 tiles covering Ghana (`h17v07`, `h17v08`, `h18v07`, `h18v08`) for 2019–2026 into `data/MODIS_NDVI/`. |
-| **ERA5 Meteorology & Winds** | [Copernicus Climate Data Store (CDS)](https://cds.climate.copernicus.eu) | Set `CDSAPI_URL` / `CDSAPI_KEY` in `.env` and run `python scripts/download_era5_monthly.py` and `python scripts/download_era5_hourly_winds.py`. |
-| **GADM v4.1 Ghana Shapefiles** | [GADM](https://gadm.org/download_country.html) | Download Ghana (`GHA`) v4.1 shapefile ZIP and extract all `gadm41_GHA_*` files into `data/gadm41_GHA_shp/`. |
+| Product / dataset | Data record & version | Native spatial resolution | Temporal sampling | Period used | Access portal & how to pull |
+|---|---|---|---|---|---|
+| **Sentinel-5P TROPOMI CH₄** | `L2__CH4___`; RPRO/OFFL/NRTI streams; processor v02.02.00–v02.09.01 (non-uniform — see [`WP1_manifest.csv`](revision/results/WP1_manifest.csv)) | 7 × 7 km² (nadir) through 5 Aug 2019; 5.5 × 7 km² from 6 Aug 2019 | Daily; ~13:30 LT | Jan 2019 – Sep 2026 | [CDSE](https://dataspace.copernicus.eu) — set `CDSE_USER` / `CDSE_PASSWORD` in `.env` and run `python scripts/sync_s5p.py --apply` (dry-run without `--apply`). |
+| **OCO-2 CO₂** | `OCO2_L2_Lite_FP`; build B11210Ar (Dec 2018–Mar 2024) → B11211Ar (Apr 2024–Mar 2026) | 1.29 × 2.25 km² | 16-day repeat; ~13:36 LT | Jan 2019 – Mar 2026 | [NASA GES DISC](https://disc.gsfc.nasa.gov) — download via NASA Earthdata Login into `data/OCO2_CO2/`. |
+| **OCO-3 CO₂ (ISS)** | `OCO3_L2_Lite_FP`; build B11072Ar (Aug 2019–Apr 2025) → B11077Ar (Feb 2025–Apr 2026) → B11080Ar (May–Jun 2026) | ~1.6 × 2.2 km² | Precessing ISS orbit; variable LT | Aug 2019 – Jun 2026 | [NASA GES DISC](https://disc.gsfc.nasa.gov) — download via NASA Earthdata Login into `data/OCO3_CO2/`. |
+| **GOSAT TANSO-FTS CO₂/CH₄** | NIES SWIR L2 XCO₂/XCH₄; V03.05 (uniform across record) | 10.5 km (diameter) | 3-day repeat; ~13:00 LT | Feb 2019 – Jun 2026 | [NIES GDAS](https://data2.gosat.nies.go.jp) — download monthly archives into `data/GOSAT_CO2/` and `data/GOSAT_CH4/`. |
+| **GOSAT-2 TANSO-FTS-2 CO₂/CH₄** | NIES SWFP L2 XCO₂/XCH₄; product V02.30, algorithm V01.00 (uniform); internal input-data tag advanced 0023→0028 across four release batches | 9.7 km (diameter) | 6-day repeat cycle (pointing-driven ~3-day revisit); LTDN ~13:00 ± 0.15 h | Mar 2019 – Jun 2026 | [NIES GOSAT-2 Archive](https://data2.gosat.nies.go.jp) — set `GOSAT2_USER` / `GOSAT2_PASSWORD` in `.env` and run `python scripts/download_gosat2.py` into `data/GOSAT2_SWFP/`. |
+| **MODIS MOD13A2** | MOD13A2 v061 16-day Vegetation Indices (tiles `h17v07`, `h17v08`, `h18v07`, `h18v08`) | 1 km (sinusoidal grid) | 16-day composite | Jan 2019 – Sep 2026 | [NASA Earthdata / LP DAAC](https://search.earthdata.nasa.gov) — download HDF4 tiles into `data/MODIS_NDVI/`. |
+| **ERA5 Meteorology & Winds** | `reanalysis-era5-single-levels-monthly-means` & hourly 10 m / 100 m / pressure-level winds | 0.25° × 0.25° | Monthly & hourly | Jan 2019 – Aug 2026 | [Copernicus CDS](https://cds.climate.copernicus.eu) — set `CDSAPI_URL` / `CDSAPI_KEY` in `.env` and run `python scripts/download_era5_monthly.py` and `python scripts/download_era5_hourly_winds.py`. |
+| **GADM v4.1** | `gadm41_GHA`, level 0 used for clipping (levels 1–2 available) | Vector polygon (level 0: 35,250 vertices, 17 rings) | Static | — | [GADM](https://gadm.org/download_country.html) — download Ghana (`GHA`) v4.1 shapefile ZIP and extract all `gadm41_GHA_*` files into `data/gadm41_GHA_shp/`. |
 
 ---
 
